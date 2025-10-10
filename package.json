@@ -11,9 +11,12 @@
     "scrape": "tsx scripts/scraper.ts"
   },
   "dependencies": {
+    "@prisma/client": "^6.17.0",
     "next": "15.5.4",
+    "prisma": "^6.17.0",
     "react": "19.1.0",
-    "react-dom": "19.1.0"
+    "react-dom": "19.1.0",
+    "zod": "^4.1.12"
   },
   "devDependencies": {
     "@commitlint/cli": "^20.1.0",
