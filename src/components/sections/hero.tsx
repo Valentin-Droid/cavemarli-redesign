@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
-import { Wine, Calendar, MapPin } from "lucide-react";
+import { Wine, Calendar } from "lucide-react";
 import Link from "next/link";
+import { AddressLink, HoursLink } from "@/components/ui/google-maps-links";
 
 export function Hero() {
   return (
@@ -55,26 +56,16 @@ export function Hero() {
 
           {/* Quick Info */}
           <div className="mt-12 flex flex-wrap items-center justify-center gap-6 text-sm text-gray-300">
-            <div className="flex items-center gap-2">
-              <MapPin className="text-gold h-4 w-4" />
-              <span>108 Avenue Jean GUITON, La Rochelle</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <svg
-                className="text-gold h-4 w-4"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
-                />
-              </svg>
-              <span>Mar-Ven 9h30-12h30 & 15h30-20h</span>
-            </div>
+            <AddressLink
+              className="text-gray-300 hover:text-gold"
+              iconClassName="text-gold h-4 w-4"
+              full={false}
+            />
+            <HoursLink
+              className="text-gray-300 hover:text-gold"
+              iconClassName="text-gold h-4 w-4"
+              compact={true}
+            />
           </div>
         </div>
       </div>
