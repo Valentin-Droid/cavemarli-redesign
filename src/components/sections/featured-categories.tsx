@@ -44,7 +44,7 @@ export function FeaturedCategories() {
           </p>
         </div>
 
-        <div className="grid gap-6 md:grid-cols-3">
+        <div className="mx-auto grid max-w-6xl gap-6 md:grid-cols-3">
           {categories.map((category) => {
             const Icon = category.icon;
             return (

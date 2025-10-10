@@ -14,9 +14,11 @@ import {
 import { Wine, MapPin, Phone, Menu, X } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
+import { AddressLink, HoursLink } from "@/components/ui/google-maps-links";
 
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [catalogueOpen, setCatalogueOpen] = useState("");
 
   return (
     <header className="border-border sticky top-0 z-50 w-full border-b bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/80">
@@ -31,34 +33,35 @@ export function Header() {
               <Phone className="h-4 w-4" />
               <span>05 46 45 38 68</span>
             </a>
-            <div className="flex items-center gap-1.5">
-              <MapPin className="h-4 w-4" />
-              <span className="hidden md:inline">108 Avenue Jean GUITON, 17000 La Rochelle</span>
-              <span className="md:hidden">La Rochelle</span>
-            </div>
+            <AddressLink
+              className="text-white hover:text-gold"
+              iconClassName="h-4 w-4"
+              full={false}
+            />
           </div>
-          <div className="text-xs font-medium text-white/90">
-            <span className="hidden sm:inline">Horaires : </span>Mar-Ven 9h30-12h30 & 15h30-20h •
-            Sam 9h30-13h & 15h30-20h
-          </div>
+          <HoursLink
+            className="text-xs font-medium text-white/90 hover:text-gold"
+            showIcon={false}
+            compact={true}
+          />
         </div>
       </div>
 
       {/* Main Navigation */}
       <div className="container py-4">
-        <div className="flex items-center justify-between">
+        <div className="relative flex items-center justify-between gap-4 md:gap-8">
           {/* Logo */}
           <Link
             href="/"
             className="text-bordeaux-primary hover:text-bordeaux-dark flex items-center gap-2 text-xl font-bold transition-colors"
           >
-            <Wine className="h-6 w-6" />
+            <img src="/images/logo.png" alt="Cave Marli" className="h-8 w-8" />
             <span className="hidden sm:inline">Cave Marli</span>
           </Link>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden md:block">
-            <NavigationMenu>
+          {/* Desktop Navigation - Centered */}
+          <nav className="hidden md:block md:absolute md:left-1/2 md:-translate-x-1/2">
+            <NavigationMenu value={catalogueOpen} onValueChange={setCatalogueOpen}>
               <NavigationMenuList>
                 <NavigationMenuItem>
                   <NavigationMenuLink asChild>
@@ -68,9 +71,18 @@ export function Header() {
                   </NavigationMenuLink>
                 </NavigationMenuItem>
 
-                <NavigationMenuItem>
-                  <NavigationMenuTrigger>Catalogue</NavigationMenuTrigger>
-                  <NavigationMenuContent>
+                <NavigationMenuItem value="catalogue">
+                  <NavigationMenuTrigger
+                    onClick={() => setCatalogueOpen(catalogueOpen === "catalogue" ? "" : "catalogue")}
+                    onPointerEnter={(e) => e.preventDefault()}
+                    onPointerMove={(e) => e.preventDefault()}
+                  >
+                    Catalogue
+                  </NavigationMenuTrigger>
+                  <NavigationMenuContent
+                    onPointerEnter={(e) => e.preventDefault()}
+                    onPointerLeave={(e) => e.preventDefault()}
+                  >
                     <ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px]">
                       <ListItem href="/catalogue/vins" title="Vins">
                         Découvrez notre sélection de plus de 700 références
@@ -124,7 +136,7 @@ export function Header() {
           </nav>
 
           {/* CTA Button */}
-          <div className="hidden items-center gap-2 md:flex">
+          <div className="hidden items-center justify-end gap-2 md:flex">
             <Button asChild>
               <Link href="/degustations">Réserver une dégustation</Link>
             </Button>

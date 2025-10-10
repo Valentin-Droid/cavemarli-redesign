@@ -1,8 +1,9 @@
 import Link from "next/link";
-import { Wine, MapPin, Phone, Mail, Facebook, Instagram, Clock } from "lucide-react";
+import { Wine, Phone, Mail, Facebook, Instagram } from "lucide-react";
 import { Separator } from "@/components/ui/separator";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { AddressLink, HoursLink } from "@/components/ui/google-maps-links";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -116,13 +117,12 @@ export function Footer() {
           <div>
             <h4 className="mb-4 font-semibold text-white">Contact</h4>
             <ul className="space-y-3 text-sm text-gray-400">
-              <li className="flex items-start gap-2">
-                <MapPin className="text-gold mt-0.5 h-4 w-4 flex-shrink-0" />
-                <span>
-                  108 Avenue Jean GUITON
-                  <br />
-                  17000 La Rochelle
-                </span>
+              <li>
+                <AddressLink
+                  className="text-gray-400 hover:text-gold"
+                  iconClassName="text-gold mt-0.5 h-4 w-4"
+                  full={true}
+                />
               </li>
               <li className="flex items-center gap-2">
                 <Phone className="text-gold h-4 w-4 flex-shrink-0" />
@@ -142,31 +142,13 @@ export function Footer() {
           {/* Opening Hours */}
           <div>
             <h4 className="mb-4 font-semibold text-white">Horaires</h4>
-            <ul className="space-y-2 text-sm text-gray-400">
-              <li className="flex items-start gap-2">
-                <Clock className="text-gold mt-0.5 h-4 w-4 flex-shrink-0" />
-                <div>
-                  <div className="font-medium text-white">Mardi - Vendredi</div>
-                  <div>9h30 - 12h30</div>
-                  <div>15h30 - 20h00</div>
-                </div>
-              </li>
-              <li className="flex items-start gap-2">
-                <Clock className="text-gold mt-0.5 h-4 w-4 flex-shrink-0" />
-                <div>
-                  <div className="font-medium text-white">Samedi</div>
-                  <div>9h30 - 13h00</div>
-                  <div>15h30 - 20h00</div>
-                </div>
-              </li>
-              <li className="flex items-start gap-2">
-                <Clock className="text-gold mt-0.5 h-4 w-4 flex-shrink-0" />
-                <div>
-                  <div className="font-medium text-white">Dimanche - Lundi</div>
-                  <div className="text-error">Fermé</div>
-                </div>
-              </li>
-            </ul>
+            <div className="text-sm text-gray-400">
+              <HoursLink
+                className="text-gray-400 hover:text-gold"
+                iconClassName="text-gold"
+                compact={false}
+              />
+            </div>
           </div>
         </div>
       </div>
