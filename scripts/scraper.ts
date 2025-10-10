@@ -99,13 +99,14 @@ class CaveMarliScraper {
       throw new Error("Browser not initialized");
     }
 
-    const page = await this.browser.newPage();
+    const page = await this.browser.newPage({
+      userAgent: USER_AGENT,
+    });
     page.setDefaultTimeout(TIMEOUT_MS);
 
     try {
       console.log(`Scraping: ${url}`);
 
-      await page.setUserAgent(USER_AGENT);
       await page.goto(url, { waitUntil: "networkidle" });
 
       const html = await page.content();
