@@ -21,23 +21,23 @@ export function Header() {
   return (
     <header className="border-border sticky top-0 z-50 w-full border-b bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/80">
       {/* Top Bar - Informations */}
-      <div className="border-gold/20 from-bordeaux-primary to-bordeaux-dark border-b bg-gradient-to-r py-2 text-sm text-white">
-        <div className="container flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-4">
+      <div className="border-gold/20 from-bordeaux-primary to-bordeaux-dark border-b bg-gradient-to-r py-2.5 text-sm text-white">
+        <div className="container flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-4 font-medium">
             <a
               href="tel:0546453868"
-              className="hover:text-gold flex items-center gap-1 transition-colors"
+              className="hover:text-gold flex items-center gap-1.5 transition-colors"
             >
-              <Phone className="h-3 w-3" />
-              <span className="hidden sm:inline">05 46 45 38 68</span>
+              <Phone className="h-4 w-4" />
+              <span>05 46 45 38 68</span>
             </a>
-            <div className="flex items-center gap-1">
-              <MapPin className="h-3 w-3" />
+            <div className="flex items-center gap-1.5">
+              <MapPin className="h-4 w-4" />
               <span className="hidden md:inline">108 Avenue Jean GUITON, 17000 La Rochelle</span>
               <span className="md:hidden">La Rochelle</span>
             </div>
           </div>
-          <div className="text-gold-light text-xs">
+          <div className="text-xs font-medium text-white/90">
             <span className="hidden sm:inline">Horaires : </span>Mar-Ven 9h30-12h30 & 15h30-20h •
             Sam 9h30-13h & 15h30-20h
           </div>
@@ -61,11 +61,11 @@ export function Header() {
             <NavigationMenu>
               <NavigationMenuList>
                 <NavigationMenuItem>
-                  <Link href="/" legacyBehavior passHref>
-                    <NavigationMenuLink className={navigationMenuTriggerStyle()}>
+                  <NavigationMenuLink asChild>
+                    <Link href="/" className={navigationMenuTriggerStyle()}>
                       Accueil
-                    </NavigationMenuLink>
-                  </Link>
+                    </Link>
+                  </NavigationMenuLink>
                 </NavigationMenuItem>
 
                 <NavigationMenuItem>
@@ -89,35 +89,35 @@ export function Header() {
                 </NavigationMenuItem>
 
                 <NavigationMenuItem>
-                  <Link href="/degustations" legacyBehavior passHref>
-                    <NavigationMenuLink className={navigationMenuTriggerStyle()}>
+                  <NavigationMenuLink asChild>
+                    <Link href="/degustations" className={navigationMenuTriggerStyle()}>
                       Dégustations
-                    </NavigationMenuLink>
-                  </Link>
+                    </Link>
+                  </NavigationMenuLink>
                 </NavigationMenuItem>
 
                 <NavigationMenuItem>
-                  <Link href="/la-cave" legacyBehavior passHref>
-                    <NavigationMenuLink className={navigationMenuTriggerStyle()}>
+                  <NavigationMenuLink asChild>
+                    <Link href="/la-cave" className={navigationMenuTriggerStyle()}>
                       La Cave
-                    </NavigationMenuLink>
-                  </Link>
+                    </Link>
+                  </NavigationMenuLink>
                 </NavigationMenuItem>
 
                 <NavigationMenuItem>
-                  <Link href="/blog" legacyBehavior passHref>
-                    <NavigationMenuLink className={navigationMenuTriggerStyle()}>
+                  <NavigationMenuLink asChild>
+                    <Link href="/blog" className={navigationMenuTriggerStyle()}>
                       Blog
-                    </NavigationMenuLink>
-                  </Link>
+                    </Link>
+                  </NavigationMenuLink>
                 </NavigationMenuItem>
 
                 <NavigationMenuItem>
-                  <Link href="/contact" legacyBehavior passHref>
-                    <NavigationMenuLink className={navigationMenuTriggerStyle()}>
+                  <NavigationMenuLink asChild>
+                    <Link href="/contact" className={navigationMenuTriggerStyle()}>
                       Contact
-                    </NavigationMenuLink>
-                  </Link>
+                    </Link>
+                  </NavigationMenuLink>
                 </NavigationMenuItem>
               </NavigationMenuList>
             </NavigationMenu>
