@@ -1,0 +1,306 @@
+// Prisma Schema for Cave Marli
+// PostgreSQL en production, SQLite en développement
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================
+// ENUMS
+// ============================================
+
+enum ProductCategory {
+  WINE
+  CHAMPAGNE
+  SPIRIT
+  WHISKY
+  RUM
+  GIN
+  VODKA
+  COGNAC
+  ARMAGNAC
+  OTHER
+}
+
+enum WineType {
+  RED
+  WHITE
+  ROSE
+  SPARKLING
+  DESSERT
+  FORTIFIED
+}
+
+enum WineRegion {
+  BORDEAUX
+  BOURGOGNE
+  CHAMPAGNE
+  VALLEE_DU_RHONE
+  LOIRE
+  ALSACE
+  LANGUEDOC
+  PROVENCE
+  SUD_OUEST
+  BEAUJOLAIS
+  JURA
+  SAVOIE
+  CORSE
+  INTERNATIONAL
+  OTHER
+}
+
+enum EventType {
+  TASTING
+  MASTERCLASS
+  PRIVATE_EVENT
+  SEASONAL
+}
+
+enum EventStatus {
+  DRAFT
+  PUBLISHED
+  CANCELLED
+  COMPLETED
+}
+
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  CANCELLED
+  COMPLETED
+}
+
+enum PostStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+// ============================================
+// MODELS
+// ============================================
+
+model Product {
+  id          String          @id @default(cuid())
+  slug        String          @unique
+  name        String
+  description String?
+  category    ProductCategory
+
+  // Vin spécifique
+  wineType    WineType?
+  region      WineRegion?
+  vintage     Int?
+  alcoholContent Float?
+  volume      Float?          // En litres (0.75 pour 75cl)
+
+  // Prix et stock
+  price       Float?
+  inStock     Boolean         @default(true)
+
+  // Médias
+  imageUrl    String?
+  imageAlt    String?
+
+  // Méta
+  featured    Boolean         @default(false)
+  metaTitle   String?
+  metaDescription String?
+
+  // Relations
+  awards      Award[]
+
+  // Timestamps
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+
+  @@index([category])
+  @@index([wineType])
+  @@index([region])
+  @@index([featured])
+  @@map("products")
+}
+
+model Award {
+  id          String   @id @default(cuid())
+  name        String
+  year        Int?
+  medal       String?  // Or, Argent, Bronze
+
+  productId   String
+  product     Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  createdAt   DateTime @default(now())
+
+  @@index([productId])
+  @@map("awards")
+}
+
+model Event {
+  id              String        @id @default(cuid())
+  slug            String        @unique
+  title           String
+  description     String
+  type            EventType
+  status          EventStatus   @default(DRAFT)
+
+  // Dates
+  startDate       DateTime
+  endDate         DateTime?
+
+  // Capacité
+  maxAttendees    Int?
+  currentAttendees Int          @default(0)
+
+  // Prix
+  price           Float?
+  isFree          Boolean       @default(false)
+
+  // Médias
+  imageUrl        String?
+  imageAlt        String?
+
+  // Localisation
+  location        String        @default("Cave Marli, 108 Avenue Jean GUITON, 17000 La Rochelle")
+
+  // Méta
+  featured        Boolean       @default(false)
+  metaTitle       String?
+  metaDescription String?
+
+  // Relations
+  bookings        Booking[]
+
+  // Timestamps
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+  publishedAt     DateTime?
+
+  @@index([type])
+  @@index([status])
+  @@index([startDate])
+  @@index([featured])
+  @@map("events")
+}
+
+model Booking {
+  id          String        @id @default(cuid())
+
+  eventId     String
+  event       Event         @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  // Informations participant
+  firstName   String
+  lastName    String
+  email       String
+  phone       String?
+  numberOfGuests Int         @default(1)
+
+  // Statut
+  status      BookingStatus @default(PENDING)
+
+  // Notes
+  notes       String?
+
+  // Timestamps
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  confirmedAt DateTime?
+  cancelledAt DateTime?
+
+  @@index([eventId])
+  @@index([email])
+  @@index([status])
+  @@map("bookings")
+}
+
+model Post {
+  id          String      @id @default(cuid())
+  slug        String      @unique
+  title       String
+  excerpt     String?
+  content     String
+
+  // Médias
+  coverImage  String?
+  coverImageAlt String?
+
+  // Catégorie
+  category    String?
+  tags        String      // JSON array: ["tag1", "tag2"]
+
+  // Statut
+  status      PostStatus  @default(DRAFT)
+
+  // Auteur
+  author      String      @default("Cave Marli")
+
+  // SEO
+  metaTitle   String?
+  metaDescription String?
+
+  // Timestamps
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+  publishedAt DateTime?
+
+  @@index([status])
+  @@index([publishedAt])
+  @@index([category])
+  @@map("posts")
+}
+
+model Subscriber {
+  id          String   @id @default(cuid())
+  email       String   @unique
+
+  // Préférences
+  firstName   String?
+  lastName    String?
+  preferences String   @default("[]") // JSON array: ["vins", "spiritueux", "événements"]
+
+  // Statut
+  isActive    Boolean  @default(true)
+  confirmedAt DateTime?
+
+  // Timestamps
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  unsubscribedAt DateTime?
+
+  @@index([email])
+  @@index([isActive])
+  @@map("subscribers")
+}
+
+model ContactMessage {
+  id          String   @id @default(cuid())
+
+  // Informations contact
+  firstName   String
+  lastName    String
+  email       String
+  phone       String?
+  subject     String
+  message     String
+
+  // Statut
+  isRead      Boolean  @default(false)
+  isArchived  Boolean  @default(false)
+
+  // Réponse
+  repliedAt   DateTime?
+
+  // Timestamps
+  createdAt   DateTime @default(now())
+
+  @@index([email])
+  @@index([isRead])
+  @@index([createdAt])
+  @@map("contact_messages")
+}
