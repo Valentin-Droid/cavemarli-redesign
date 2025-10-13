@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Wine, Sparkles, Users, ArrowRight, Clock } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
 
 const tastingFormulas = [
   {
@@ -32,8 +33,18 @@ const tastingFormulas = [
 
 export function TastingsPreview() {
   return (
-    <section className="from-gold-light/20 to-bordeaux-primary/5 bg-gradient-to-br py-16 md:py-24">
-      <div className="container">
+    <section className="relative py-16 md:py-24">
+      {/* Background avec image */}
+      <div className="absolute inset-0">
+        <Image
+          src="/images/banners/events.jpg"
+          alt="Dégustations Cave Marli"
+          fill
+          className="object-cover opacity-10"
+        />
+        <div className="from-gold-light/20 to-bordeaux-primary/5 absolute inset-0 bg-gradient-to-br" />
+      </div>
+      <div className="relative z-10 container">
         <div className="mb-12 text-center">
           <h2 className="text-charcoal mb-4 text-3xl font-bold md:text-4xl">Nos Dégustations</h2>
           <p className="text-slate mx-auto max-w-2xl text-lg">

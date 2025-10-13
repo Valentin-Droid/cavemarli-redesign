@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -86,8 +87,19 @@ export default function DegustationsPage() {
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
-      <section className="from-bordeaux-primary/10 via-gold/10 to-gold-light/20 bg-gradient-to-br py-16 md:py-24">
-        <div className="container">
+      <section className="relative overflow-hidden py-16 md:py-24">
+        <div className="absolute inset-0">
+          <Image
+            src="/images/banners/events.jpg"
+            alt="Dégustations Cave Marli"
+            fill
+            priority
+            className="object-cover opacity-20"
+            quality={85}
+          />
+          <div className="from-bordeaux-primary/30 via-gold/20 to-gold-light/30 absolute inset-0 bg-gradient-to-br" />
+        </div>
+        <div className="relative z-10 container">
           <div className="mx-auto max-w-4xl text-center">
             <Badge className="mb-4" variant="secondary">
               Événements & Découvertes

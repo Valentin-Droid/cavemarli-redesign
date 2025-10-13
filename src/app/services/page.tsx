@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Truck, Gift, Wine, Package } from "lucide-react";
@@ -82,8 +83,19 @@ export default function ServicesPage() {
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
-      <section className="from-bordeaux-primary/10 via-gold/10 to-gold-light/20 bg-gradient-to-br py-16 md:py-24">
-        <div className="container">
+      <section className="relative overflow-hidden py-16 md:py-24">
+        <div className="absolute inset-0">
+          <Image
+            src="/images/pages/services-bg.jpg"
+            alt="Services Cave Marli"
+            fill
+            priority
+            className="object-cover opacity-15"
+            quality={85}
+          />
+          <div className="from-bordeaux-primary/20 via-gold/20 to-gold-light/30 absolute inset-0 bg-gradient-to-br" />
+        </div>
+        <div className="relative z-10 container">
           <div className="mx-auto max-w-4xl text-center">
             <Badge className="mb-4" variant="secondary">
               Nos Services

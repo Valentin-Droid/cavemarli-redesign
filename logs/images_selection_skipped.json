@@ -1,0 +1,144 @@
+{
+  "skipped_images": [
+    {
+      "filename": "logo.gif",
+      "reason": "Format GIF obsolète (323B), remplacé par logo.png de meilleure qualité",
+      "size_bytes": 323,
+      "analyzed_at": "2025-10-13T10:30:00Z"
+    },
+    {
+      "filename": "printer.gif",
+      "reason": "Icône d'impression non pertinente pour le nouveau design",
+      "size_bytes": 336,
+      "analyzed_at": "2025-10-13T10:30:00Z"
+    },
+    {
+      "filename": "thumb_43793546.jpg",
+      "reason": "Dimensions trop petites (18x25px), qualité insuffisante",
+      "dimensions": "18x25",
+      "size_bytes": 618,
+      "analyzed_at": "2025-10-13T10:30:00Z"
+    },
+    {
+      "filename": "thumb_43793547.jpg",
+      "reason": "Dimensions trop petites (18x25px), qualité insuffisante",
+      "dimensions": "18x25",
+      "size_bytes": 577,
+      "analyzed_at": "2025-10-13T10:30:00Z"
+    },
+    {
+      "filename": "thumb_43793548.jpg",
+      "reason": "Dimensions trop petites (33x25px), qualité insuffisante",
+      "dimensions": "33x25",
+      "size_bytes": 796,
+      "analyzed_at": "2025-10-13T10:30:00Z"
+    },
+    {
+      "filename": "thumb_43793549.jpg",
+      "reason": "Dimensions trop petites (33x25px), qualité insuffisante",
+      "dimensions": "33x25",
+      "size_bytes": 783,
+      "analyzed_at": "2025-10-13T10:30:00Z"
+    },
+    {
+      "filename": "thumb_43793550.jpg",
+      "reason": "Dimensions trop petites (33x25px), qualité insuffisante",
+      "dimensions": "33x25",
+      "size_bytes": 723,
+      "analyzed_at": "2025-10-13T10:30:00Z"
+    },
+    {
+      "filename": "thumb_43793551.jpg",
+      "reason": "Dimensions trop petites (33x25px), qualité insuffisante",
+      "dimensions": "33x25",
+      "size_bytes": 728,
+      "analyzed_at": "2025-10-13T10:30:00Z"
+    },
+    {
+      "filename": "thumb_43793552.jpg",
+      "reason": "Dimensions trop petites (33x25px), qualité insuffisante",
+      "dimensions": "33x25",
+      "size_bytes": 767,
+      "analyzed_at": "2025-10-13T10:30:00Z"
+    },
+    {
+      "filename": "thumb_43793553.jpg",
+      "reason": "Dimensions trop petites (33x25px), qualité insuffisante",
+      "dimensions": "33x25",
+      "size_bytes": 736,
+      "analyzed_at": "2025-10-13T10:30:00Z"
+    },
+    {
+      "filename": "thumb_43793554.jpg",
+      "reason": "Dimensions trop petites (33x25px), qualité insuffisante",
+      "dimensions": "33x25",
+      "size_bytes": 711,
+      "analyzed_at": "2025-10-13T10:30:00Z"
+    },
+    {
+      "filename": "thumb_43793555.jpg",
+      "reason": "Dimensions trop petites (33x25px), qualité insuffisante",
+      "dimensions": "33x25",
+      "size_bytes": 716,
+      "analyzed_at": "2025-10-13T10:30:00Z"
+    },
+    {
+      "filename": "thumb_43793556.jpg",
+      "reason": "Dimensions trop petites (33x25px), qualité insuffisante",
+      "dimensions": "33x25",
+      "size_bytes": 780,
+      "analyzed_at": "2025-10-13T10:30:00Z"
+    },
+    {
+      "filename": "thumb_43793557.jpg",
+      "reason": "Dimensions trop petites (18x25px), qualité insuffisante",
+      "dimensions": "18x25",
+      "size_bytes": 543,
+      "analyzed_at": "2025-10-13T10:30:00Z"
+    },
+    {
+      "filename": "thumb_43793558.jpg",
+      "reason": "Dimensions trop petites (18x25px), qualité insuffisante",
+      "dimensions": "18x25",
+      "size_bytes": 591,
+      "analyzed_at": "2025-10-13T10:30:00Z"
+    },
+    {
+      "filename": "thumb_43793559.jpg",
+      "reason": "Dimensions trop petites (33x25px), qualité insuffisante",
+      "dimensions": "33x25",
+      "size_bytes": 726,
+      "analyzed_at": "2025-10-13T10:30:00Z"
+    },
+    {
+      "filename": "thumb_43793560.jpg",
+      "reason": "Dimensions trop petites (33x25px), qualité insuffisante",
+      "dimensions": "33x25",
+      "size_bytes": 703,
+      "analyzed_at": "2025-10-13T10:30:00Z"
+    },
+    {
+      "filename": "thumb_43793561.jpg",
+      "reason": "Dimensions trop petites (33x25px), qualité insuffisante",
+      "dimensions": "33x25",
+      "size_bytes": 716,
+      "analyzed_at": "2025-10-13T10:30:00Z"
+    },
+    {
+      "filename": "thumb_43793562.jpg",
+      "reason": "Dimensions trop petites (33x25px), qualité insuffisante",
+      "dimensions": "33x25",
+      "size_bytes": 745,
+      "analyzed_at": "2025-10-13T10:30:00Z"
+    }
+  ],
+  "summary": {
+    "total_skipped": 19,
+    "reasons": {
+      "dimensions_too_small": 17,
+      "obsolete_format": 1,
+      "not_relevant": 1
+    },
+    "total_size_saved": "12.5KB"
+  }
+}

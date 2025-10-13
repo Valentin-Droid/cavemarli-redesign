@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Wine, Heart, Award, MapPin, Clock } from "lucide-react";
@@ -7,14 +8,26 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "La Cave | Cave Marli",
   description:
-    "Découvrez l'histoire de Cave Marli, caviste passionné à La Rochelle depuis 2003. Notre équipe et nos valeurs.",
+    "Découvrez l&apos;histoire de Cave Marli, caviste passionné à La Rochelle depuis 2003. Notre équipe et nos valeurs.",
 };
 
 export default function LaCavePage() {
   return (
     <div className="bg-cream">
       {/* Hero Section */}
-      <section className="from-bordeaux-primary via-bordeaux-dark to-charcoal relative overflow-hidden bg-gradient-to-br py-20 text-white md:py-32">
+      <section className="relative overflow-hidden py-20 text-white md:py-32">
+        {/* Background Image */}
+        <div className="absolute inset-0">
+          <Image
+            src="/images/pages/about-bg.jpg"
+            alt="Cave Marli"
+            fill
+            priority
+            className="object-cover"
+            quality={85}
+          />
+          <div className="from-bordeaux-primary/85 via-bordeaux-dark/75 to-charcoal/85 absolute inset-0 bg-gradient-to-br" />
+        </div>
         <div
           className="absolute inset-0 opacity-10"
           style={{
@@ -46,12 +59,12 @@ export default function LaCavePage() {
       {/* History Section */}
       <section className="container py-16 md:py-24">
         <div className="mx-auto max-w-6xl">
-          <div className="grid gap-12 md:grid-cols-2 items-center">
+          <div className="grid items-center gap-12 md:grid-cols-2">
             <div>
               <h2 className="text-charcoal mb-6 text-3xl font-bold md:text-4xl">
                 L&apos;histoire de Cave Marli
               </h2>
-              <div className="space-y-4 text-slate">
+              <div className="text-slate space-y-4">
                 <p className="text-lg leading-relaxed">
                   Fondée en <span className="text-bordeaux-primary font-semibold">2003</span>, Cave
                   Marli est née de la passion de{" "}
@@ -72,7 +85,7 @@ export default function LaCavePage() {
               </div>
             </div>
 
-            <Card className="from-bordeaux-primary/5 to-gold/5 bg-gradient-to-br border-bordeaux-primary/20">
+            <Card className="from-bordeaux-primary/5 to-gold/5 border-bordeaux-primary/20 bg-gradient-to-br">
               <CardHeader>
                 <div className="bg-gold/10 text-gold mb-4 inline-flex h-12 w-12 items-center justify-center rounded-full">
                   <Wine className="h-6 w-6" />
@@ -83,7 +96,7 @@ export default function LaCavePage() {
                 </CardDescription>
               </CardHeader>
               <CardContent>
-                <ul className="space-y-2 text-slate text-sm">
+                <ul className="text-slate space-y-2 text-sm">
                   <li className="flex items-start gap-2">
                     <span className="text-gold mt-1">✓</span>
                     <span>Vins de toutes les régions françaises et d&apos;ailleurs</span>
@@ -111,8 +124,8 @@ export default function LaCavePage() {
       <section className="bg-white py-16 md:py-24">
         <div className="container">
           <div className="mx-auto max-w-6xl">
-            <div className="grid gap-12 md:grid-cols-2 items-center">
-              <Card className="order-2 md:order-1 border-bordeaux-primary/20">
+            <div className="grid items-center gap-12 md:grid-cols-2">
+              <Card className="border-bordeaux-primary/20 order-2 md:order-1">
                 <CardHeader>
                   <div className="bg-bordeaux-primary/10 text-bordeaux-primary mb-4 inline-flex h-12 w-12 items-center justify-center rounded-full">
                     <Award className="h-6 w-6" />
@@ -123,23 +136,23 @@ export default function LaCavePage() {
                   </CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-4">
-                  <div className="space-y-3 text-slate text-sm">
+                  <div className="text-slate space-y-3 text-sm">
                     <div className="bg-cream rounded-lg p-4">
-                      <p className="font-medium mb-1">Conseils personnalisés</p>
+                      <p className="mb-1 font-medium">Conseils personnalisés</p>
                       <p className="text-muted-foreground">
                         Que vous cherchiez un vin pour un repas, un cadeau ou simplement pour
                         découvrir, Fabrice vous guide avec passion.
                       </p>
                     </div>
                     <div className="bg-cream rounded-lg p-4">
-                      <p className="font-medium mb-1">Dégustations expertes</p>
+                      <p className="mb-1 font-medium">Dégustations expertes</p>
                       <p className="text-muted-foreground">
                         Apprenez à reconnaître les arômes, comprendre les terroirs et affiner votre
                         palais lors de nos séances de dégustation.
                       </p>
                     </div>
                     <div className="bg-cream rounded-lg p-4">
-                      <p className="font-medium mb-1">Relations vignerons</p>
+                      <p className="mb-1 font-medium">Relations vignerons</p>
                       <p className="text-muted-foreground">
                         Des liens directs avec les producteurs pour vous offrir le meilleur rapport
                         qualité-prix.
@@ -153,21 +166,23 @@ export default function LaCavePage() {
                 <h2 className="text-charcoal mb-6 text-3xl font-bold md:text-4xl">
                   L&apos;expertise de Fabrice
                 </h2>
-                <div className="space-y-4 text-slate">
+                <div className="text-slate space-y-4">
                   <p className="text-lg leading-relaxed">
                     Fort de plus de{" "}
-                    <span className="text-bordeaux-primary font-semibold">20 ans d&apos;expérience</span>,
-                    Fabrice a développé un savoir-faire unique dans la sélection et le conseil en
+                    <span className="text-bordeaux-primary font-semibold">
+                      20 ans d&apos;expérience
+                    </span>
+                    , Fabrice a développé un savoir-faire unique dans la sélection et le conseil en
                     vins et spiritueux.
                   </p>
                   <p className="text-lg leading-relaxed">
                     Chaque rencontre avec un client est une opportunité de partager sa passion et de
-                    vous aider à trouver la bouteille parfaite, que ce soit pour accompagner un plat,
-                    célébrer un moment spécial ou enrichir votre cave personnelle.
+                    vous aider à trouver la bouteille parfaite, que ce soit pour accompagner un
+                    plat, célébrer un moment spécial ou enrichir votre cave personnelle.
                   </p>
                   <p className="text-lg leading-relaxed">
-                    Expert en dégustation, Fabrice organise régulièrement des séances pour vous faire
-                    découvrir de nouveaux horizons œnologiques et affiner votre palais.
+                    Expert en dégustation, Fabrice organise régulièrement des séances pour vous
+                    faire découvrir de nouveaux horizons œnologiques et affiner votre palais.
                   </p>
                 </div>
               </div>
@@ -176,67 +191,118 @@ export default function LaCavePage() {
         </div>
       </section>
 
-      {/* The Shop */}
+      {/* Gallery */}
       <section className="container py-16 md:py-24">
         <div className="mx-auto max-w-6xl">
           <div className="mb-12 text-center">
-            <h2 className="text-charcoal mb-4 text-3xl font-bold md:text-4xl">Notre boutique</h2>
+            <h2 className="text-charcoal mb-4 text-3xl font-bold md:text-4xl">
+              Notre cave en images
+            </h2>
             <p className="text-slate mx-auto max-w-2xl text-lg">
-              Un espace dédié à la découverte et à la conservation optimale de nos sélections
+              Découvrez notre espace, notre sélection et l&apos;ambiance chaleureuse de notre cave
             </p>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-3">
-            <Card className="border-bordeaux-primary/20">
-              <CardHeader>
-                <div className="bg-bordeaux-primary/10 text-bordeaux-primary mb-4 inline-flex h-12 w-12 items-center justify-center rounded-full">
-                  <Wine className="h-6 w-6" />
-                </div>
-                <CardTitle>Cave climatisée</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-muted-foreground text-sm">
-                  Toutes nos bouteilles sont conservées dans des conditions optimales de température
-                  et d&apos;hygrométrie pour préserver leurs qualités.
-                </p>
-              </CardContent>
-            </Card>
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+            <div className="relative h-64 overflow-hidden rounded-lg">
+              <Image
+                src="/images/gallery/wine-cellar-1.jpg"
+                alt="Cave Marli - Intérieur"
+                fill
+                className="object-cover transition-transform hover:scale-105"
+              />
+            </div>
+            <div className="relative h-64 overflow-hidden rounded-lg">
+              <Image
+                src="/images/gallery/wine-cellar-2.jpg"
+                alt="Cave Marli - Sélection de vins"
+                fill
+                className="object-cover transition-transform hover:scale-105"
+              />
+            </div>
+            <div className="relative h-64 overflow-hidden rounded-lg">
+              <Image
+                src="/images/gallery/wine-cellar-3.jpg"
+                alt="Cave Marli - Bouteilles"
+                fill
+                className="object-cover transition-transform hover:scale-105"
+              />
+            </div>
+            <div className="relative h-64 overflow-hidden rounded-lg">
+              <Image
+                src="/images/gallery/wine-cellar-4.jpg"
+                alt="Cave Marli - Cave climatisée"
+                fill
+                className="object-cover transition-transform hover:scale-105"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
 
-            <Card className="border-bordeaux-primary/20">
-              <CardHeader>
-                <div className="bg-gold/10 text-gold mb-4 inline-flex h-12 w-12 items-center justify-center rounded-full">
-                  <Award className="h-6 w-6" />
-                </div>
-                <CardTitle>Sélection rigoureuse</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-muted-foreground text-sm">
-                  La qualité prime sur la quantité. Chaque référence est testée et approuvée par
-                  Fabrice avant d&apos;intégrer notre catalogue.
-                </p>
-              </CardContent>
-            </Card>
+      {/* The Shop */}
+      <section className="bg-white py-16 md:py-24">
+        <div className="container">
+          <div className="mx-auto max-w-6xl">
+            <div className="mb-12 text-center">
+              <h2 className="text-charcoal mb-4 text-3xl font-bold md:text-4xl">Notre boutique</h2>
+              <p className="text-slate mx-auto max-w-2xl text-lg">
+                Un espace dédié à la découverte et à la conservation optimale de nos sélections
+              </p>
+            </div>
 
-            <Card className="border-bordeaux-primary/20">
-              <CardHeader>
-                <div className="bg-bordeaux-primary/10 text-bordeaux-primary mb-4 inline-flex h-12 w-12 items-center justify-center rounded-full">
-                  <MapPin className="h-6 w-6" />
-                </div>
-                <CardTitle>Présence locale</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-muted-foreground text-sm">
-                  Ancrés dans le tissu local de La Rochelle, nous sommes fiers de servir notre
-                  communauté depuis plus de 20 ans.
-                </p>
-              </CardContent>
-            </Card>
+            <div className="grid gap-6 md:grid-cols-3">
+              <Card className="border-bordeaux-primary/20">
+                <CardHeader>
+                  <div className="bg-bordeaux-primary/10 text-bordeaux-primary mb-4 inline-flex h-12 w-12 items-center justify-center rounded-full">
+                    <Wine className="h-6 w-6" />
+                  </div>
+                  <CardTitle>Cave climatisée</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-muted-foreground text-sm">
+                    Toutes nos bouteilles sont conservées dans des conditions optimales de
+                    température et d&apos;hygrométrie pour préserver leurs qualités.
+                  </p>
+                </CardContent>
+              </Card>
+
+              <Card className="border-bordeaux-primary/20">
+                <CardHeader>
+                  <div className="bg-gold/10 text-gold mb-4 inline-flex h-12 w-12 items-center justify-center rounded-full">
+                    <Award className="h-6 w-6" />
+                  </div>
+                  <CardTitle>Sélection rigoureuse</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-muted-foreground text-sm">
+                    La qualité prime sur la quantité. Chaque référence est testée et approuvée par
+                    Fabrice avant d&apos;intégrer notre catalogue.
+                  </p>
+                </CardContent>
+              </Card>
+
+              <Card className="border-bordeaux-primary/20">
+                <CardHeader>
+                  <div className="bg-bordeaux-primary/10 text-bordeaux-primary mb-4 inline-flex h-12 w-12 items-center justify-center rounded-full">
+                    <MapPin className="h-6 w-6" />
+                  </div>
+                  <CardTitle>Présence locale</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-muted-foreground text-sm">
+                    Ancrés dans le tissu local de La Rochelle, nous sommes fiers de servir notre
+                    communauté depuis plus de 20 ans.
+                  </p>
+                </CardContent>
+              </Card>
+            </div>
           </div>
         </div>
       </section>
 
       {/* Values */}
-      <section className="bg-white py-16 md:py-24">
+      <section className="container py-16 md:py-24">
         <div className="container">
           <div className="mx-auto max-w-6xl">
             <div className="mb-12 text-center">
@@ -247,7 +313,7 @@ export default function LaCavePage() {
             </div>
 
             <div className="grid gap-8 md:grid-cols-2">
-              <Card className="from-bordeaux-primary/5 to-transparent bg-gradient-to-br border-bordeaux-primary/20">
+              <Card className="from-bordeaux-primary/5 border-bordeaux-primary/20 bg-gradient-to-br to-transparent">
                 <CardHeader>
                   <div className="flex items-center gap-3">
                     <Heart className="text-bordeaux-primary h-8 w-8" />
@@ -256,14 +322,14 @@ export default function LaCavePage() {
                 </CardHeader>
                 <CardContent>
                   <p className="text-slate">
-                    Le vin n&apos;est pas qu&apos;un produit, c&apos;est une passion qui se vit et se
-                    partage. Chaque bouteille a son histoire et nous prenons plaisir à vous la
+                    Le vin n&apos;est pas qu&apos;un produit, c&apos;est une passion qui se vit et
+                    se partage. Chaque bouteille a son histoire et nous prenons plaisir à vous la
                     raconter.
                   </p>
                 </CardContent>
               </Card>
 
-              <Card className="from-gold/5 to-transparent bg-gradient-to-br border-gold/20">
+              <Card className="from-gold/5 border-gold/20 bg-gradient-to-br to-transparent">
                 <CardHeader>
                   <div className="flex items-center gap-3">
                     <Award className="text-gold h-8 w-8" />
@@ -278,7 +344,7 @@ export default function LaCavePage() {
                 </CardContent>
               </Card>
 
-              <Card className="from-bordeaux-primary/5 to-transparent bg-gradient-to-br border-bordeaux-primary/20">
+              <Card className="from-bordeaux-primary/5 border-bordeaux-primary/20 bg-gradient-to-br to-transparent">
                 <CardHeader>
                   <div className="flex items-center gap-3">
                     <Wine className="text-bordeaux-primary h-8 w-8" />
@@ -287,13 +353,13 @@ export default function LaCavePage() {
                 </CardHeader>
                 <CardContent>
                   <p className="text-slate">
-                    Partager nos connaissances et accompagner votre découverte du monde du vin est au
-                    cœur de notre métier. Nous prenons le temps de vous conseiller.
+                    Partager nos connaissances et accompagner votre découverte du monde du vin est
+                    au cœur de notre métier. Nous prenons le temps de vous conseiller.
                   </p>
                 </CardContent>
               </Card>
 
-              <Card className="from-gold/5 to-transparent bg-gradient-to-br border-gold/20">
+              <Card className="from-gold/5 border-gold/20 bg-gradient-to-br to-transparent">
                 <CardHeader>
                   <div className="flex items-center gap-3">
                     <Heart className="text-gold h-8 w-8" />
@@ -317,18 +383,18 @@ export default function LaCavePage() {
         <div className="container">
           <div className="mx-auto max-w-4xl text-center">
             <h2 className="mb-6 text-3xl font-bold md:text-4xl">Venez nous rendre visite</h2>
-            <p className="text-gray-200 mb-8 text-lg">
+            <p className="mb-8 text-lg text-gray-200">
               Rien ne vaut une rencontre pour découvrir nos vins et partager un moment convivial
             </p>
 
-            <div className="bg-white/10 backdrop-blur-sm border-white/20 mb-8 rounded-lg border p-8">
+            <div className="mb-8 rounded-lg border border-white/20 bg-white/10 p-8 backdrop-blur-sm">
               <div className="grid gap-6 md:grid-cols-2">
                 <div className="text-left">
-                  <div className="flex items-start gap-3 mb-2">
+                  <div className="mb-2 flex items-start gap-3">
                     <MapPin className="text-gold mt-1 h-5 w-5 flex-shrink-0" />
                     <div>
-                      <p className="font-semibold mb-1">Adresse</p>
-                      <p className="text-gray-200 text-sm">
+                      <p className="mb-1 font-semibold">Adresse</p>
+                      <p className="text-sm text-gray-200">
                         108 Avenue Jean GUITON
                         <br />
                         17000 La Rochelle
@@ -338,11 +404,11 @@ export default function LaCavePage() {
                 </div>
 
                 <div className="text-left">
-                  <div className="flex items-start gap-3 mb-2">
+                  <div className="mb-2 flex items-start gap-3">
                     <Clock className="text-gold mt-1 h-5 w-5 flex-shrink-0" />
                     <div>
-                      <p className="font-semibold mb-1">Horaires</p>
-                      <p className="text-gray-200 text-sm">
+                      <p className="mb-1 font-semibold">Horaires</p>
+                      <p className="text-sm text-gray-200">
                         Mar-Ven: 9h30-12h30 & 15h30-20h
                         <br />
                         Sam: 9h30-13h & 15h30-20h

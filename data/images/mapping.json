@@ -1,0 +1,164 @@
+{
+  "selected": {
+    "cache_34916259.jpg": {
+      "dimensions": "1228x816",
+      "size": "131KB",
+      "quality": "HD",
+      "usage": "hero_home",
+      "usageDescription": "Image hero de la page d'accueil",
+      "justification": "Meilleure résolution disponible (1228x816), dimensions idéales pour bannière hero responsive, ratio 3:2 adapté aux sections principales",
+      "alternatives": ["about_hero", "services_banner"],
+      "priority": 1
+    },
+    "cache_44246994.jpg": {
+      "dimensions": "880x297",
+      "size": "141KB",
+      "quality": "Medium-High",
+      "usage": "events_banner",
+      "usageDescription": "Bannière panoramique pour la page dégustations/événements",
+      "justification": "Format panoramique (ratio ~3:1) parfait pour bannières de section, bonne qualité malgré dimensions moyennes",
+      "alternatives": ["catalogue_header", "blog_header"],
+      "priority": 2
+    },
+    "cache_44167092.jpg": {
+      "dimensions": "350x233",
+      "size": "22KB",
+      "quality": "Medium",
+      "usage": "product_placeholder",
+      "usageDescription": "Image placeholder pour fiches produits sans photo",
+      "justification": "Dimensions moyennes adaptées aux cartes produits, ratio 3:2 standard, poids léger pour optimisation",
+      "alternatives": ["blog_post_thumbnail", "event_card"],
+      "priority": 3
+    },
+    "cache_37187303.jpg": {
+      "dimensions": "287x176",
+      "size": "12KB",
+      "quality": "Low-Medium",
+      "usage": "category_thumbnail",
+      "usageDescription": "Miniature pour catégories catalogue",
+      "justification": "Petite taille mais poids optimisé (12KB), adapté aux miniatures de navigation",
+      "alternatives": ["related_product_thumb"],
+      "priority": 4
+    },
+    "logo.png": {
+      "dimensions": "variable",
+      "size": "21KB",
+      "quality": "High",
+      "usage": "site_logo",
+      "usageDescription": "Logo principal du site (header, footer)",
+      "justification": "PNG transparent, qualité optimale pour branding, utilisable header/footer/favicon",
+      "alternatives": ["favicon_source", "og_image_logo"],
+      "priority": 1
+    }
+  },
+  "rejected": {
+    "logo.gif": {
+      "reason": "Format GIF obsolète, taille très petite (323B), logo.png préférable",
+      "size": "323B"
+    },
+    "printer.gif": {
+      "reason": "Icône d'impression (336B), non pertinent pour le nouveau site moderne",
+      "size": "336B"
+    },
+    "thumbnails": {
+      "files": [
+        "thumb_43793546.jpg",
+        "thumb_43793547.jpg",
+        "thumb_43793548.jpg",
+        "thumb_43793549.jpg",
+        "thumb_43793550.jpg",
+        "thumb_43793551.jpg",
+        "thumb_43793552.jpg",
+        "thumb_43793553.jpg",
+        "thumb_43793554.jpg",
+        "thumb_43793555.jpg",
+        "thumb_43793556.jpg",
+        "thumb_43793557.jpg",
+        "thumb_43793558.jpg",
+        "thumb_43793559.jpg",
+        "thumb_43793560.jpg",
+        "thumb_43793561.jpg",
+        "thumb_43793562.jpg"
+      ],
+      "reason": "Dimensions trop petites (18x25 à 33x25px), qualité insuffisante pour affichage moderne, possiblement thumbnails de produits de l'ancien site non exploitables",
+      "count": 17
+    }
+  },
+  "missing_content": {
+    "sections_needing_images": [
+      {
+        "section": "about_team",
+        "description": "Photo de l'équipe Cave Marli",
+        "recommendation": "Photo professionnelle de l'équipe ou du gérant en cave",
+        "priority": "high"
+      },
+      {
+        "section": "product_wines",
+        "description": "Photos individuelles de produits (bouteilles)",
+        "recommendation": "Shooting photo produits avec fond neutre, éclairage professionnel",
+        "priority": "high",
+        "estimated_count": "50-100 produits"
+      },
+      {
+        "section": "product_champagnes",
+        "description": "Photos champagnes",
+        "recommendation": "Shooting photo champagnes séparés",
+        "priority": "high",
+        "estimated_count": "20-30 produits"
+      },
+      {
+        "section": "product_spirits",
+        "description": "Photos spiritueux",
+        "recommendation": "Shooting photo spiritueux",
+        "priority": "medium",
+        "estimated_count": "30-50 produits"
+      },
+      {
+        "section": "store_interior",
+        "description": "Photos intérieur de la cave",
+        "recommendation": "Photos professionnelles de l'intérieur de la boutique, rayons, ambiance",
+        "priority": "medium",
+        "alternative": "Photos Unsplash de caves à vin en attendant"
+      },
+      {
+        "section": "tasting_events",
+        "description": "Photos d'événements dégustations passés",
+        "recommendation": "Archive photos événements ou prévision shooting lors prochain événement",
+        "priority": "medium"
+      },
+      {
+        "section": "hero_sections",
+        "description": "Images hero supplémentaires pour rotation/variation",
+        "recommendation": "Banque d'images libres (Unsplash/Pexels) : vignobles, verres de vin, ambiance cave",
+        "priority": "low",
+        "alternative_sources": [
+          "https://unsplash.com/s/photos/wine-cellar",
+          "https://unsplash.com/s/photos/wine-tasting",
+          "https://unsplash.com/s/photos/french-wine"
+        ]
+      }
+    ]
+  },
+  "optimization_plan": {
+    "formats": ["WebP", "AVIF"],
+    "variants": {
+      "hero": ["1920w", "1280w", "768w", "480w"],
+      "banner": ["1280w", "768w", "480w"],
+      "card": ["600w", "400w", "300w"],
+      "thumbnail": ["200w", "150w"]
+    },
+    "compression": {
+      "jpeg_quality": 85,
+      "webp_quality": 80,
+      "avif_quality": 75
+    }
+  },
+  "metadata": {
+    "analysis_date": "2025-10-13",
+    "total_images_analyzed": 24,
+    "images_selected": 5,
+    "images_rejected": 19,
+    "average_quality": "Low-Medium",
+    "recommendation": "Le scraping n'a récupéré que très peu d'images exploitables. Il est recommandé de planifier un shooting photo professionnel pour les produits et de compléter avec des images libres de droits pour les sections génériques."
+  }
+}

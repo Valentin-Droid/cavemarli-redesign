@@ -9,6 +9,7 @@
     "lint": "eslint",
     "prepare": "husky",
     "scrape": "tsx scripts/scraper.ts",
+    "optimize-images": "tsx scripts/optimize-images.ts",
     "db:generate": "prisma generate",
     "db:push": "prisma db push",
     "db:migrate": "prisma migrate dev",

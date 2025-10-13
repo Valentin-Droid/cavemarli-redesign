@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Wine, Sparkles, Flame, ArrowRight } from "lucide-react";
@@ -11,6 +12,7 @@ const categories = [
     href: "/catalogue/vins",
     color: "from-bordeaux-primary to-bordeaux-dark",
     stats: "500+ références",
+    image: "/images/categories/thumbnail.jpg",
   },
   {
     title: "Champagnes",
@@ -19,6 +21,7 @@ const categories = [
     href: "/catalogue/champagnes",
     color: "from-gold to-gold-light",
     stats: "50+ cuvées",
+    image: "/images/categories/thumbnail.jpg",
   },
   {
     title: "Spiritueux",
@@ -27,6 +30,7 @@ const categories = [
     href: "/catalogue/spiritueux",
     color: "from-stone to-slate",
     stats: "200+ spiritueux",
+    image: "/images/categories/thumbnail.jpg",
   },
 ];
 
@@ -52,12 +56,23 @@ export function FeaturedCategories() {
                 key={category.title}
                 className="group hover:border-bordeaux-primary overflow-hidden border-2 transition-all hover:shadow-xl"
               >
-                <CardHeader>
+                {/* Image d'en-tête */}
+                <div className="relative h-48 overflow-hidden">
+                  <Image
+                    src={category.image}
+                    alt={category.title}
+                    fill
+                    className="object-cover transition-transform group-hover:scale-105"
+                  />
                   <div
-                    className={`mb-4 inline-flex h-14 w-14 items-center justify-center rounded-lg bg-gradient-to-br ${category.color} text-white shadow-lg`}
-                  >
-                    <Icon className="h-7 w-7" />
+                    className={`absolute inset-0 bg-gradient-to-br ${category.color} opacity-60`}
+                  />
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <Icon className="h-16 w-16 text-white drop-shadow-lg" />
                   </div>
+                </div>
+
+                <CardHeader>
                   <CardTitle className="text-2xl">{category.title}</CardTitle>
                   <CardDescription className="text-base">{category.description}</CardDescription>
                 </CardHeader>

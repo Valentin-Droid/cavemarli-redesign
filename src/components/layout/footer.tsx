@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { Wine, Phone, Mail, Facebook, Instagram } from "lucide-react";
+import Image from "next/image";
+import { Phone, Mail, Facebook, Instagram } from "lucide-react";
 import { Separator } from "@/components/ui/separator";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -35,7 +36,13 @@ export function Footer() {
           {/* About */}
           <div>
             <div className="mb-4 flex items-center gap-2 text-xl font-bold text-white">
-              <Wine className="text-gold h-5 w-5" />
+              <Image
+                src="/images/branding/logo.png"
+                alt="Cave Marli"
+                width={32}
+                height={32}
+                className="h-8 w-8"
+              />
               <span>Cave Marli</span>
             </div>
             <p className="mb-4 text-sm text-gray-400">

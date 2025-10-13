@@ -1,11 +1,25 @@
 import { Button } from "@/components/ui/button";
 import { Wine, Calendar } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
 import { AddressLink, HoursLink } from "@/components/ui/google-maps-links";
 
 export function Hero() {
   return (
-    <section className="from-bordeaux-primary via-bordeaux-dark to-charcoal relative overflow-hidden bg-gradient-to-br py-20 text-white md:py-32">
+    <section className="relative overflow-hidden py-20 text-white md:py-32">
+      {/* Background Image */}
+      <div className="absolute inset-0">
+        <Image
+          src="/images/hero/home.jpg"
+          alt="Cave Marli - Vins et spiritueux"
+          fill
+          priority
+          className="object-cover"
+          quality={85}
+        />
+        <div className="from-bordeaux-primary/80 via-bordeaux-dark/70 to-charcoal/80 absolute inset-0 bg-gradient-to-br" />
+      </div>
+
       {/* Background Pattern */}
       <div
         className="absolute inset-0 opacity-10"
@@ -57,12 +71,12 @@ export function Hero() {
           {/* Quick Info */}
           <div className="mt-12 flex flex-wrap items-center justify-center gap-6 text-sm text-gray-300">
             <AddressLink
-              className="text-gray-300 hover:text-gold"
+              className="hover:text-gold text-gray-300"
               iconClassName="text-gold h-4 w-4"
               full={false}
             />
             <HoursLink
-              className="text-gray-300 hover:text-gold"
+              className="hover:text-gold text-gray-300"
               iconClassName="text-gold h-4 w-4"
               compact={true}
             />
