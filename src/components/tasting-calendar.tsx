@@ -5,7 +5,7 @@ import { Calendar } from "@/components/ui/calendar";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Wine, CalendarDays, Users } from "lucide-react";
+import { Wine, CalendarDays } from "lucide-react";
 import Link from "next/link";
 import { fr } from "date-fns/locale";
 

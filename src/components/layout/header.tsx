@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import {
   NavigationMenu,
@@ -11,7 +12,7 @@ import {
   NavigationMenuTrigger,
   navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu";
-import { Wine, MapPin, Phone, Menu, X } from "lucide-react";
+import { Phone, Menu, X } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { AddressLink, HoursLink } from "@/components/ui/google-maps-links";
@@ -34,13 +35,13 @@ export function Header() {
               <span>05 46 45 38 68</span>
             </a>
             <AddressLink
-              className="text-white hover:text-gold"
+              className="hover:text-gold text-white"
               iconClassName="h-4 w-4"
               full={false}
             />
           </div>
           <HoursLink
-            className="text-xs font-medium text-white/90 hover:text-gold"
+            className="hover:text-gold text-xs font-medium text-white/90"
             showIcon={false}
             compact={true}
           />
@@ -55,12 +56,18 @@ export function Header() {
             href="/"
             className="text-bordeaux-primary hover:text-bordeaux-dark flex items-center gap-2 text-xl font-bold transition-colors"
           >
-            <img src="/images/logo.png" alt="Cave Marli" className="h-8 w-8" />
+            <Image
+              src="/images/logo.png"
+              alt="Cave Marli"
+              width={32}
+              height={32}
+              className="h-8 w-8"
+            />
             <span className="hidden sm:inline">Cave Marli</span>
           </Link>
 
           {/* Desktop Navigation - Centered */}
-          <nav className="hidden md:block md:absolute md:left-1/2 md:-translate-x-1/2">
+          <nav className="hidden md:absolute md:left-1/2 md:block md:-translate-x-1/2">
             <NavigationMenu value={catalogueOpen} onValueChange={setCatalogueOpen}>
               <NavigationMenuList>
                 <NavigationMenuItem>
@@ -73,7 +80,9 @@ export function Header() {
 
                 <NavigationMenuItem value="catalogue">
                   <NavigationMenuTrigger
-                    onClick={() => setCatalogueOpen(catalogueOpen === "catalogue" ? "" : "catalogue")}
+                    onClick={() =>
+                      setCatalogueOpen(catalogueOpen === "catalogue" ? "" : "catalogue")
+                    }
                     onPointerEnter={(e) => e.preventDefault()}
                     onPointerMove={(e) => e.preventDefault()}
                   >
@@ -85,7 +94,7 @@ export function Header() {
                   >
                     <ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px]">
                       <ListItem href="/catalogue/vins" title="Vins">
-                        Découvrez notre sélection de plus de 700 références
+                        Plus de 500 références de vins français et internationaux
                       </ListItem>
                       <ListItem href="/catalogue/champagnes" title="Champagnes">
                         Les meilleures maisons pour vos moments d&apos;exception
@@ -118,14 +127,6 @@ export function Header() {
 
                 <NavigationMenuItem>
                   <NavigationMenuLink asChild>
-                    <Link href="/blog" className={navigationMenuTriggerStyle()}>
-                      Blog
-                    </Link>
-                  </NavigationMenuLink>
-                </NavigationMenuItem>
-
-                <NavigationMenuItem>
-                  <NavigationMenuLink asChild>
                     <Link href="/contact" className={navigationMenuTriggerStyle()}>
                       Contact
                     </Link>
@@ -137,8 +138,8 @@ export function Header() {
 
           {/* CTA Button */}
           <div className="hidden items-center justify-end gap-2 md:flex">
-            <Button asChild>
-              <Link href="/degustations">Réserver une dégustation</Link>
+            <Button asChild variant="outline" size="sm">
+              <Link href="/carte-privilege">Carte Privilège</Link>
             </Button>
           </div>
 
@@ -162,6 +163,10 @@ export function Header() {
             >
               Accueil
             </Link>
+            <div className="my-2 border-t" />
+            <div className="text-muted-foreground px-3 text-xs font-semibold uppercase">
+              Catalogue
+            </div>
             <Link
               href="/catalogue/vins"
               className="hover:bg-accent rounded-md px-3 py-2 text-sm font-medium transition-colors"
@@ -184,6 +189,14 @@ export function Header() {
               Spiritueux
             </Link>
             <Link
+              href="/catalogue/nouveautes"
+              className="hover:bg-accent rounded-md px-3 py-2 text-sm font-medium transition-colors"
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              Nouveautés
+            </Link>
+            <div className="my-2 border-t" />
+            <Link
               href="/degustations"
               className="hover:bg-accent rounded-md px-3 py-2 text-sm font-medium transition-colors"
               onClick={() => setMobileMenuOpen(false)}
@@ -198,24 +211,20 @@ export function Header() {
               La Cave
             </Link>
             <Link
-              href="/blog"
-              className="hover:bg-accent rounded-md px-3 py-2 text-sm font-medium transition-colors"
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              Blog
-            </Link>
-            <Link
               href="/contact"
               className="hover:bg-accent rounded-md px-3 py-2 text-sm font-medium transition-colors"
               onClick={() => setMobileMenuOpen(false)}
             >
               Contact
             </Link>
-            <Button asChild className="mt-2">
-              <Link href="/degustations" onClick={() => setMobileMenuOpen(false)}>
-                Réserver une dégustation
-              </Link>
-            </Button>
+            <div className="my-2 border-t" />
+            <Link
+              href="/carte-privilege"
+              className="hover:bg-accent rounded-md px-3 py-2 text-sm font-medium transition-colors"
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              Carte Privilège
+            </Link>
           </nav>
         )}
       </div>

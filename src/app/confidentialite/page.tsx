@@ -13,8 +13,8 @@ export const metadata: Metadata = {
 
 export default function ConfidentialitePage() {
   return (
-    <div className="container mx-auto px-4 py-12 max-w-4xl">
-      <h1 className="text-4xl font-bold mb-8 text-center">Politique de Confidentialité</h1>
+    <div className="container mx-auto max-w-4xl px-4 py-12">
+      <h1 className="mb-8 text-center text-4xl font-bold">Politique de Confidentialité</h1>
 
       <div className="space-y-6">
         <Card>
@@ -47,8 +47,8 @@ export default function ConfidentialitePage() {
 
             <div className="ml-4 space-y-3">
               <div>
-                <h3 className="font-semibold mb-2">Formulaire de contact</h3>
-                <ul className="list-disc ml-6 space-y-1">
+                <h3 className="mb-2 font-semibold">Formulaire de contact</h3>
+                <ul className="ml-6 list-disc space-y-1">
                   <li>Nom et prénom</li>
                   <li>Adresse email</li>
                   <li>Numéro de téléphone (optionnel)</li>
@@ -57,16 +57,16 @@ export default function ConfidentialitePage() {
               </div>
 
               <div>
-                <h3 className="font-semibold mb-2">Inscription à la newsletter</h3>
-                <ul className="list-disc ml-6 space-y-1">
+                <h3 className="mb-2 font-semibold">Inscription à la newsletter</h3>
+                <ul className="ml-6 list-disc space-y-1">
                   <li>Adresse email</li>
                   <li>Nom et prénom (optionnel)</li>
                 </ul>
               </div>
 
               <div>
-                <h3 className="font-semibold mb-2">Données de navigation</h3>
-                <ul className="list-disc ml-6 space-y-1">
+                <h3 className="mb-2 font-semibold">Données de navigation</h3>
+                <ul className="ml-6 list-disc space-y-1">
                   <li>Adresse IP</li>
                   <li>Type de navigateur</li>
                   <li>Pages visitées</li>
@@ -82,8 +82,10 @@ export default function ConfidentialitePage() {
             <CardTitle className="text-2xl">Finalités du traitement</CardTitle>
           </CardHeader>
           <CardContent>
-            <p className="mb-3">Vos données personnelles sont collectées pour les finalités suivantes :</p>
-            <ul className="list-disc ml-6 space-y-2">
+            <p className="mb-3">
+              Vos données personnelles sont collectées pour les finalités suivantes :
+            </p>
+            <ul className="ml-6 list-disc space-y-2">
               <li>Répondre à vos demandes de contact et de renseignements</li>
               <li>Vous informer de nos actualités, événements et promotions (newsletter)</li>
               <li>Améliorer votre expérience utilisateur sur notre site</li>
@@ -99,14 +101,14 @@ export default function ConfidentialitePage() {
           </CardHeader>
           <CardContent>
             <p className="mb-3">Le traitement de vos données repose sur :</p>
-            <ul className="list-disc ml-6 space-y-2">
+            <ul className="ml-6 list-disc space-y-2">
               <li>
-                <strong>Votre consentement :</strong> pour l'inscription à la newsletter et
-                l'utilisation de cookies non essentiels
+                <strong>Votre consentement :</strong> pour l&apos;inscription à la newsletter et
+                l&apos;utilisation de cookies non essentiels
               </li>
               <li>
-                <strong>L'exécution d'un contrat :</strong> pour traiter vos demandes de contact et
-                répondre à vos questions
+                <strong>L&apos;exécution d&apos;un contrat :</strong> pour traiter vos demandes de
+                contact et répondre à vos questions
               </li>
               <li>
                 <strong>Notre intérêt légitime :</strong> pour améliorer nos services et assurer la
@@ -126,12 +128,13 @@ export default function ConfidentialitePage() {
           </CardHeader>
           <CardContent>
             <p className="mb-3">Vos données sont conservées pendant les durées suivantes :</p>
-            <ul className="list-disc ml-6 space-y-2">
+            <ul className="ml-6 list-disc space-y-2">
               <li>
                 <strong>Formulaire de contact :</strong> 3 ans à compter de notre dernier échange
               </li>
               <li>
-                <strong>Newsletter :</strong> jusqu'à votre désinscription ou 3 ans d'inactivité
+                <strong>Newsletter :</strong> jusqu&apos;à votre désinscription ou 3 ans
+                d&apos;inactivité
               </li>
               <li>
                 <strong>Données de navigation :</strong> 13 mois maximum (cookies)
@@ -141,7 +144,7 @@ export default function ConfidentialitePage() {
               </li>
             </ul>
             <p className="mt-4">
-              À l'issue de ces durées, vos données sont supprimées ou anonymisées.
+              À l&apos;issue de ces durées, vos données sont supprimées ou anonymisées.
             </p>
           </CardContent>
         </Card>
@@ -152,7 +155,7 @@ export default function ConfidentialitePage() {
           </CardHeader>
           <CardContent className="space-y-4">
             <p>Vos données personnelles sont destinées exclusivement à :</p>
-            <ul className="list-disc ml-6 space-y-2">
+            <ul className="ml-6 list-disc space-y-2">
               <li>Cave Marli et ses collaborateurs habilités</li>
               <li>
                 Nos prestataires techniques (hébergement, emailing) dans le cadre strict de leurs
@@ -175,16 +178,16 @@ export default function ConfidentialitePage() {
               Conformément au RGPD et à la loi Informatique et Libertés, vous disposez des droits
               suivants sur vos données personnelles :
             </p>
-            <ul className="list-disc ml-6 space-y-2">
+            <ul className="ml-6 list-disc space-y-2">
               <li>
-                <strong>Droit d'accès :</strong> obtenir une copie de vos données personnelles
+                <strong>Droit d&apos;accès :</strong> obtenir une copie de vos données personnelles
               </li>
               <li>
                 <strong>Droit de rectification :</strong> corriger des données inexactes ou
                 incomplètes
               </li>
               <li>
-                <strong>Droit à l'effacement :</strong> demander la suppression de vos données
+                <strong>Droit à l&apos;effacement :</strong> demander la suppression de vos données
               </li>
               <li>
                 <strong>Droit à la limitation :</strong> limiter le traitement de vos données
@@ -194,7 +197,7 @@ export default function ConfidentialitePage() {
                 structuré
               </li>
               <li>
-                <strong>Droit d'opposition :</strong> vous opposer au traitement de vos données
+                <strong>Droit d&apos;opposition :</strong> vous opposer au traitement de vos données
               </li>
               <li>
                 <strong>Droit de retirer votre consentement :</strong> à tout moment pour la
@@ -202,13 +205,13 @@ export default function ConfidentialitePage() {
               </li>
             </ul>
             <p className="mt-4">
-              Pour exercer ces droits, vous pouvez nous contacter à l'adresse suivante :{" "}
+              Pour exercer ces droits, vous pouvez nous contacter à l&apos;adresse suivante :{" "}
               <a href="mailto:20@cavemarli.com" className="text-primary hover:underline">
                 20@cavemarli.com
               </a>
             </p>
             <p>
-              Nous nous engageons à répondre à votre demande dans un délai d'un mois. En cas de
+              Nous nous engageons à répondre à votre demande dans un délai d&apos;un mois. En cas de
               demande complexe, ce délai peut être prolongé de deux mois.
             </p>
           </CardContent>
@@ -225,9 +228,9 @@ export default function ConfidentialitePage() {
               utilisation abusive, accès non autorisé, divulgation, altération ou destruction.
             </p>
             <p>Ces mesures incluent notamment :</p>
-            <ul className="list-disc ml-6 space-y-2">
+            <ul className="ml-6 list-disc space-y-2">
               <li>Le chiffrement des données sensibles (HTTPS)</li>
-              <li>L'accès restreint aux données personnelles</li>
+              <li>L&apos;accès restreint aux données personnelles</li>
               <li>La sauvegarde régulière des données</li>
               <li>La sensibilisation de nos équipes à la protection des données</li>
             </ul>
@@ -245,7 +248,7 @@ export default function ConfidentialitePage() {
               essentiels via le bandeau de consentement ou les paramètres de votre navigateur.
             </p>
             <p>
-              Pour plus d'informations sur les cookies utilisés, consultez nos{" "}
+              Pour plus d&apos;informations sur les cookies utilisés, consultez nos{" "}
               <a href="/mentions-legales" className="text-primary hover:underline">
                 Mentions légales
               </a>
@@ -274,9 +277,9 @@ export default function ConfidentialitePage() {
           </CardHeader>
           <CardContent className="space-y-4">
             <p>
-              Si vous estimez que vos droits ne sont pas respectés, vous avez le droit d'introduire
-              une réclamation auprès de la Commission Nationale de l'Informatique et des Libertés
-              (CNIL) :
+              Si vous estimez que vos droits ne sont pas respectés, vous avez le droit
+              d&apos;introduire une réclamation auprès de la Commission Nationale de
+              l&apos;Informatique et des Libertés (CNIL) :
             </p>
             <p>
               <strong>CNIL</strong>
@@ -307,7 +310,10 @@ export default function ConfidentialitePage() {
             <CardTitle className="text-2xl">Contact</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
-            <p>Pour toute question relative à cette politique de confidentialité, vous pouvez nous contacter :</p>
+            <p>
+              Pour toute question relative à cette politique de confidentialité, vous pouvez nous
+              contacter :
+            </p>
             <p>
               <strong>Par email :</strong>{" "}
               <a href="mailto:20@cavemarli.com" className="text-primary hover:underline">
@@ -329,7 +335,7 @@ export default function ConfidentialitePage() {
           </CardContent>
         </Card>
 
-        <div className="text-center text-sm text-muted-foreground mt-8">
+        <div className="text-muted-foreground mt-8 text-center text-sm">
           <p>Dernière mise à jour : Octobre 2025</p>
         </div>
       </div>

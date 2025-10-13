@@ -13,8 +13,8 @@ export const metadata: Metadata = {
 
 export default function MentionsLegalesPage() {
   return (
-    <div className="container mx-auto px-4 py-12 max-w-4xl">
-      <h1 className="text-4xl font-bold mb-8 text-center">Mentions Légales</h1>
+    <div className="container mx-auto max-w-4xl px-4 py-12">
+      <h1 className="mb-8 text-center text-4xl font-bold">Mentions Légales</h1>
 
       <div className="space-y-6">
         <Card>
@@ -80,15 +80,16 @@ export default function MentionsLegalesPage() {
           </CardHeader>
           <CardContent className="space-y-4">
             <p>
-              L'ensemble de ce site relève de la législation française et internationale sur le
-              droit d'auteur et la propriété intellectuelle. Tous les droits de reproduction sont
-              réservés, y compris pour les documents téléchargeables et les représentations
+              L&apos;ensemble de ce site relève de la législation française et internationale sur le
+              droit d&apos;auteur et la propriété intellectuelle. Tous les droits de reproduction
+              sont réservés, y compris pour les documents téléchargeables et les représentations
               iconographiques et photographiques.
             </p>
             <p>
               La reproduction de tout ou partie de ce site sur un support électronique ou autre quel
-              qu'il soit est formellement interdite sauf autorisation expresse de l'éditeur,
-              conformément à l'article L.122-4 du Code de la Propriété Intellectuelle.
+              qu&apos;il soit est formellement interdite sauf autorisation expresse de
+              l&apos;éditeur, conformément à l&apos;article L.122-4 du Code de la Propriété
+              Intellectuelle.
             </p>
             <p>
               Les marques et logos figurant sur le site sont des marques déposées. Toute
@@ -105,18 +106,19 @@ export default function MentionsLegalesPage() {
           <CardContent className="space-y-4">
             <p>
               Conformément au Règlement Général sur la Protection des Données (RGPD) et à la loi
-              Informatique et Libertés, vous disposez d'un droit d'accès, de rectification, de
-              suppression et d'opposition aux données personnelles vous concernant.
+              Informatique et Libertés, vous disposez d&apos;un droit d&apos;accès, de
+              rectification, de suppression et d&apos;opposition aux données personnelles vous
+              concernant.
             </p>
             <p>
-              Pour exercer ces droits, vous pouvez nous contacter à l'adresse suivante :{" "}
+              Pour exercer ces droits, vous pouvez nous contacter à l&apos;adresse suivante :{" "}
               <a href="mailto:20@cavemarli.com" className="text-primary hover:underline">
                 20@cavemarli.com
               </a>
             </p>
             <p>
-              Pour plus d'informations sur la collecte et le traitement de vos données, consultez
-              notre{" "}
+              Pour plus d&apos;informations sur la collecte et le traitement de vos données,
+              consultez notre{" "}
               <a href="/confidentialite" className="text-primary hover:underline">
                 Politique de confidentialité
               </a>
@@ -131,14 +133,14 @@ export default function MentionsLegalesPage() {
           </CardHeader>
           <CardContent className="space-y-4">
             <p>
-              Le site Cave Marli peut être amené à vous demander l'acceptation de cookies pour des
-              besoins de statistiques et d'affichage. Un cookie est une information déposée sur
-              votre disque dur par le serveur du site que vous visitez.
+              Le site Cave Marli peut être amené à vous demander l&apos;acceptation de cookies pour
+              des besoins de statistiques et d&apos;affichage. Un cookie est une information déposée
+              sur votre disque dur par le serveur du site que vous visitez.
             </p>
             <p>
               Il contient plusieurs données qui sont stockées sur votre ordinateur dans un simple
               fichier texte auquel un serveur accède pour lire et enregistrer des informations.
-              Certaines parties de ce site ne peuvent être fonctionnelles sans l'acceptation de
+              Certaines parties de ce site ne peuvent être fonctionnelles sans l&apos;acceptation de
               cookies.
             </p>
             <p>
@@ -154,21 +156,21 @@ export default function MentionsLegalesPage() {
           </CardHeader>
           <CardContent className="space-y-4">
             <p>
-              Les informations contenues sur ce site sont aussi précises que possible et le site
-              est périodiquement remis à jour, mais peut toutefois contenir des inexactitudes, des
+              Les informations contenues sur ce site sont aussi précises que possible et le site est
+              périodiquement remis à jour, mais peut toutefois contenir des inexactitudes, des
               omissions ou des lacunes.
             </p>
             <p>
-              Si vous constatez une lacune, erreur ou ce qui paraît être un dysfonctionnement,
-              merci de bien vouloir le signaler par email à{" "}
+              Si vous constatez une lacune, erreur ou ce qui paraît être un dysfonctionnement, merci
+              de bien vouloir le signaler par email à{" "}
               <a href="mailto:20@cavemarli.com" className="text-primary hover:underline">
                 20@cavemarli.com
               </a>
               , en décrivant le problème de la manière la plus précise possible.
             </p>
             <p>
-              Cave Marli ne peut être tenue responsable de l'utilisation faite de ces informations,
-              et de tout préjudice direct ou indirect pouvant en découler.
+              Cave Marli ne peut être tenue responsable de l&apos;utilisation faite de ces
+              informations, et de tout préjudice direct ou indirect pouvant en découler.
             </p>
           </CardContent>
         </Card>
@@ -179,10 +181,10 @@ export default function MentionsLegalesPage() {
           </CardHeader>
           <CardContent className="space-y-4">
             <p>
-              Le site Cave Marli peut contenir des liens hypertextes vers d'autres sites. Cependant,
-              Cave Marli n'a pas la possibilité de vérifier le contenu des sites ainsi visités et
-              décline donc toute responsabilité de ce fait quant aux risques éventuels de contenus
-              illicites.
+              Le site Cave Marli peut contenir des liens hypertextes vers d&apos;autres sites.
+              Cependant, Cave Marli n&apos;a pas la possibilité de vérifier le contenu des sites
+              ainsi visités et décline donc toute responsabilité de ce fait quant aux risques
+              éventuels de contenus illicites.
             </p>
             <p>
               La création de liens hypertextes vers le site cavemarli.eu nécessite une autorisation
@@ -202,13 +204,13 @@ export default function MentionsLegalesPage() {
           <CardContent className="space-y-4">
             <p>
               Le présent site et les présentes mentions légales sont soumis au droit français. En
-              cas de litige et à défaut d'accord amiable, le litige sera porté devant les tribunaux
-              français conformément aux règles de compétence en vigueur.
+              cas de litige et à défaut d&apos;accord amiable, le litige sera porté devant les
+              tribunaux français conformément aux règles de compétence en vigueur.
             </p>
           </CardContent>
         </Card>
 
-        <div className="text-center text-sm text-muted-foreground mt-8">
+        <div className="text-muted-foreground mt-8 text-center text-sm">
           <p>Dernière mise à jour : Octobre 2025</p>
         </div>
       </div>
