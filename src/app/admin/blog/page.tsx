@@ -5,9 +5,9 @@
 
 import Link from "next/link";
 import { Plus, Search, FileText, Eye } from "lucide-react";
+import { db } from "@/lib/db";
 
 export default async function BlogAdminPage() {
-  // TODO: Récupérer les articles depuis Prisma
   const posts = await getPosts();
 
   return (
@@ -171,60 +171,9 @@ export default async function BlogAdminPage() {
 }
 
 async function getPosts() {
-  // TODO: Remplacer par requête Prisma réelle
-  // const posts = await prisma.post.findMany({
-  //   orderBy: { createdAt: 'desc' },
-  // });
-
-  // Données de démo
-  return [
-    {
-      id: "1",
-      slug: "decouverte-vins-bourgogne",
-      title: "À la découverte des vins de Bourgogne",
-      excerpt:
-        "Plongez dans l'univers fascinant des vins de Bourgogne, entre tradition et excellence.",
-      content: "...",
-      coverImage: null,
-      coverImageAlt: null,
-      category: "vins",
-      tags: '["bourgogne", "dégustation", "france"]',
-      status: "PUBLISHED",
-      author: "Cave Marli",
-      publishedAt: new Date("2025-10-10T10:00:00"),
-      createdAt: new Date("2025-10-09T15:00:00"),
-    },
-    {
-      id: "2",
-      slug: "guide-choisir-champagne",
-      title: "Guide pratique pour choisir son champagne",
-      excerpt: "Tous nos conseils pour sélectionner le champagne idéal selon l'occasion.",
-      content: "...",
-      coverImage: null,
-      coverImageAlt: null,
-      category: "conseils",
-      tags: '["champagne", "guide", "fêtes"]',
-      status: "PUBLISHED",
-      author: "Cave Marli",
-      publishedAt: new Date("2025-10-05T14:00:00"),
-      createdAt: new Date("2025-10-04T10:00:00"),
-    },
-    {
-      id: "3",
-      slug: "nouveautes-automne-2025",
-      title: "Les nouveautés de l'automne 2025",
-      excerpt: "Découvrez notre sélection exclusive de vins pour la saison automnale.",
-      content: "...",
-      coverImage: null,
-      coverImageAlt: null,
-      category: "actualites",
-      tags: '["nouveautés", "automne", "sélection"]',
-      status: "DRAFT",
-      author: "Cave Marli",
-      publishedAt: null,
-      createdAt: new Date("2025-10-12T09:00:00"),
-    },
-  ];
+  return await db.post.findMany({
+    orderBy: { createdAt: "desc" },
+  });
 }
 
 function getStatusLabel(status: string): string {

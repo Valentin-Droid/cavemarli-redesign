@@ -143,48 +143,81 @@ export default async function AdminDashboardPage() {
 }
 
 async function getStats() {
-  // TODO: Remplacer par de vraies requêtes Prisma
-  return {
-    products: 127,
-    events: 8,
-    upcomingEvents: 3,
-    messages: 24,
-    unreadMessages: 5,
-    subscribers: 342,
-    upcomingEventsList: [
-      {
-        id: "1",
-        title: "Dégustation vins de Bourgogne",
-        date: new Date("2025-10-20"),
-        attendees: 12,
-        maxAttendees: 15,
+  const { db } = await import("@/lib/db");
+
+  const [
+    productsCount,
+    eventsCount,
+    upcomingEventsCount,
+    messagesCount,
+    unreadMessagesCount,
+    subscribersCount,
+    upcomingEventsList,
+    recentMessages,
+  ] = await Promise.all([
+    db.product.count(),
+    db.event.count(),
+    db.event.count({
+      where: {
+        startDate: { gte: new Date() },
+        status: "PUBLISHED",
       },
-      {
-        id: "2",
-        title: "Masterclass champagnes",
-        date: new Date("2025-10-25"),
-        attendees: 8,
-        maxAttendees: 10,
+    }),
+    db.contactMessage.count(),
+    db.contactMessage.count({ where: { isRead: false } }),
+    db.subscriber.count({ where: { isActive: true } }),
+    db.event.findMany({
+      where: {
+        startDate: { gte: new Date() },
+        status: "PUBLISHED",
       },
-    ],
-    recentMessages: [
-      {
-        id: "1",
-        name: "Jean Dupont",
-        email: "jean@example.com",
-        subject: "Demande de devis",
-        date: new Date("2025-10-12"),
-        isRead: false,
+      orderBy: { startDate: "asc" },
+      take: 3,
+      select: {
+        id: true,
+        title: true,
+        startDate: true,
+        currentAttendees: true,
+        maxAttendees: true,
       },
-      {
-        id: "2",
-        name: "Marie Martin",
-        email: "marie@example.com",
-        subject: "Question sur un produit",
-        date: new Date("2025-10-11"),
+    }),
+    db.contactMessage.findMany({
+      orderBy: { createdAt: "desc" },
+      take: 5,
+      select: {
+        id: true,
+        firstName: true,
+        lastName: true,
+        email: true,
+        subject: true,
+        createdAt: true,
         isRead: true,
       },
-    ],
+    }),
+  ]);
+
+  return {
+    products: productsCount,
+    events: eventsCount,
+    upcomingEvents: upcomingEventsCount,
+    messages: messagesCount,
+    unreadMessages: unreadMessagesCount,
+    subscribers: subscribersCount,
+    upcomingEventsList: upcomingEventsList.map((event) => ({
+      id: event.id,
+      title: event.title,
+      date: event.startDate,
+      attendees: event.currentAttendees,
+      maxAttendees: event.maxAttendees || 0,
+    })),
+    recentMessages: recentMessages.map((message) => ({
+      id: message.id,
+      name: `${message.firstName} ${message.lastName}`,
+      email: message.email,
+      subject: message.subject,
+      date: message.createdAt,
+      isRead: message.isRead,
+    })),
   };
 }
 

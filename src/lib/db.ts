@@ -1,3 +1,8 @@
+/**
+ * Prisma Client Singleton
+ * Évite les multiples instances en développement avec HMR
+ */
+
 import { PrismaClient } from "@prisma/client";
 
 const globalForPrisma = globalThis as unknown as {

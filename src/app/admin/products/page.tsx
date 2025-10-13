@@ -5,9 +5,9 @@
 
 import Link from "next/link";
 import { Plus, Search, Filter } from "lucide-react";
+import { db } from "@/lib/db";
 
 export default async function ProductsAdminPage() {
-  // TODO: Récupérer les produits depuis Prisma
   const products = await getProducts();
 
   return (
@@ -133,39 +133,10 @@ export default async function ProductsAdminPage() {
 }
 
 async function getProducts() {
-  // TODO: Remplacer par requête Prisma réelle
-  // const products = await prisma.product.findMany({
-  //   orderBy: { createdAt: 'desc' },
-  //   take: 50,
-  // });
-
-  // Données de démo
-  return [
-    {
-      id: "1",
-      name: "Château Margaux 2015",
-      category: "WINE",
-      vintage: 2015,
-      price: 450.0,
-      inStock: true,
-    },
-    {
-      id: "2",
-      name: "Dom Pérignon 2010",
-      category: "CHAMPAGNE",
-      vintage: 2010,
-      price: 180.0,
-      inStock: true,
-    },
-    {
-      id: "3",
-      name: "Hennessy XO",
-      category: "COGNAC",
-      vintage: null,
-      price: 120.0,
-      inStock: false,
-    },
-  ];
+  return await db.product.findMany({
+    include: { awards: true },
+    orderBy: { createdAt: "desc" },
+  });
 }
 
 function getCategoryLabel(category: string): string {

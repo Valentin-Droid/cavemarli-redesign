@@ -5,9 +5,9 @@
 
 import Link from "next/link";
 import { Plus, Search, Calendar, Users, MapPin } from "lucide-react";
+import { db } from "@/lib/db";
 
 export default async function EventsAdminPage() {
-  // TODO: Récupérer les événements depuis Prisma
   const events = await getEvents();
 
   return (
@@ -150,61 +150,14 @@ export default async function EventsAdminPage() {
 }
 
 async function getEvents() {
-  // TODO: Remplacer par requête Prisma réelle
-  // const events = await prisma.event.findMany({
-  //   orderBy: { startDate: 'desc' },
-  //   include: { bookings: true },
-  // });
-
-  // Données de démo
-  return [
-    {
-      id: "1",
-      title: "Dégustation vins de Bourgogne",
-      description:
-        "Découvrez les grands crus de Bourgogne lors d'une dégustation commentée par notre sommelier.",
-      type: "TASTING",
-      status: "PUBLISHED",
-      startDate: new Date("2025-10-20T19:00:00"),
-      endDate: null,
-      maxAttendees: 15,
-      currentAttendees: 12,
-      price: 45.0,
-      isFree: false,
-      location: "Cave Marli, 108 Avenue Jean GUITON, 17000 La Rochelle",
-      featured: true,
+  return await db.event.findMany({
+    include: {
+      bookings: {
+        where: { status: "CONFIRMED" },
+      },
     },
-    {
-      id: "2",
-      title: "Masterclass champagnes",
-      description: "Une session exclusive pour tout savoir sur les champagnes et leur élaboration.",
-      type: "MASTERCLASS",
-      status: "PUBLISHED",
-      startDate: new Date("2025-10-25T18:30:00"),
-      endDate: null,
-      maxAttendees: 10,
-      currentAttendees: 8,
-      price: 75.0,
-      isFree: false,
-      location: "Cave Marli, 108 Avenue Jean GUITON, 17000 La Rochelle",
-      featured: false,
-    },
-    {
-      id: "3",
-      title: "Soirée dégustation été",
-      description: "Événement saisonnier spécial pour découvrir nos nouveautés estivales.",
-      type: "SEASONAL",
-      status: "DRAFT",
-      startDate: new Date("2025-11-15T19:00:00"),
-      endDate: null,
-      maxAttendees: 20,
-      currentAttendees: 0,
-      price: null,
-      isFree: true,
-      location: "Cave Marli, 108 Avenue Jean GUITON, 17000 La Rochelle",
-      featured: false,
-    },
-  ];
+    orderBy: { startDate: "desc" },
+  });
 }
 
 function getStatusLabel(status: string): string {
