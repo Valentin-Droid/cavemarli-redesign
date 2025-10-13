@@ -14,7 +14,8 @@ import {
   FileText,
   Settings,
 } from "lucide-react";
-import { UserButton, currentUser } from "@clerk/nextjs";
+import { UserButton } from "@clerk/nextjs";
+import { currentUser } from "@clerk/nextjs/server";
 import { NavLink } from "./nav-link";
 
 interface AdminLayoutProps {

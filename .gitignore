@@ -62,3 +62,6 @@ logs/*.log
 *.db
 *.db-journal
 prisma/migrations/dev.db*
+
+# clerk configuration (can include secrets)
+/.clerk/
