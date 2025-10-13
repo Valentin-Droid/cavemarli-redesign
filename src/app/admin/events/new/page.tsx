@@ -33,8 +33,6 @@ export default function NewEventPage() {
     setIsLoading(true);
 
     try {
-      // TODO: Implémenter l'API pour créer un événement
-      /*
       const response = await fetch("/api/admin/events", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -43,14 +41,13 @@ export default function NewEventPage() {
 
       if (response.ok) {
         router.push("/admin/events");
+        router.refresh();
+      } else {
+        alert("Erreur lors de la création de l'événement");
       }
-      */
-
-      // Simulation temporaire
-      await new Promise((resolve) => setTimeout(resolve, 1000));
-      router.push("/admin/events");
     } catch (error) {
       console.error("Erreur lors de la création de l'événement:", error);
+      alert("Erreur lors de la création de l'événement");
     } finally {
       setIsLoading(false);
     }

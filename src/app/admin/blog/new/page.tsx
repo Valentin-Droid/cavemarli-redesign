@@ -45,8 +45,6 @@ export default function NewPostPage() {
     setIsLoading(true);
 
     try {
-      // TODO: Implémenter l'API pour créer un article
-      /*
       const response = await fetch("/api/admin/posts", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -55,14 +53,13 @@ export default function NewPostPage() {
 
       if (response.ok) {
         router.push("/admin/blog");
+        router.refresh();
+      } else {
+        alert("Erreur lors de la création de l'article");
       }
-      */
-
-      // Simulation temporaire
-      await new Promise((resolve) => setTimeout(resolve, 1000));
-      router.push("/admin/blog");
     } catch (error) {
       console.error("Erreur lors de la création de l'article:", error);
+      alert("Erreur lors de la création de l'article");
     } finally {
       setIsLoading(false);
     }
