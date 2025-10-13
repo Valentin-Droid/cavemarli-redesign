@@ -31,8 +31,6 @@ export default function NewProductPage() {
     setIsLoading(true);
 
     try {
-      // TODO: Implémenter l'API pour créer un produit
-      /*
       const response = await fetch("/api/admin/products", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -41,14 +39,13 @@ export default function NewProductPage() {
 
       if (response.ok) {
         router.push("/admin/products");
+        router.refresh();
+      } else {
+        alert("Erreur lors de la création du produit");
       }
-      */
-
-      // Simulation temporaire
-      await new Promise((resolve) => setTimeout(resolve, 1000));
-      router.push("/admin/products");
     } catch (error) {
       console.error("Erreur lors de la création du produit:", error);
+      alert("Erreur lors de la création du produit");
     } finally {
       setIsLoading(false);
     }
