@@ -5,13 +5,8 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { TastingCalendar } from "@/components/tasting-calendar";
 import {
-  Calendar,
-  MapPin,
   Users,
   Wine,
-  GlassWater,
-  BookOpen,
-  TrendingUp,
   Check,
   X,
   Clock,
@@ -86,19 +81,6 @@ const pricing = [
   { people: "2 personnes", price: "94,00€" },
   { people: "3 personnes", price: "141,00€" },
 ];
-
-// Prochaines dates
-const upcomingDates = {
-  whiskies: [
-    { date: "Vendredi 19 septembre 2025", places: 2 },
-    { date: "Vendredi 3 octobre 2025", places: 5 },
-    { date: "Vendredi novembre 2025", places: 10 },
-  ],
-  rhums: [
-    { date: "Vendredi 17 octobre 2025", places: 8 },
-    { date: "Vendredi 21 novembre 2025", places: 9 },
-  ],
-};
 
 export default function DegustationsPage() {
   return (

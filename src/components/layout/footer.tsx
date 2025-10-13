@@ -101,8 +101,16 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/blog" className="hover:text-gold text-gray-400 transition-colors">
-                  Blog
+                <Link
+                  href="/carte-privilege"
+                  className="hover:text-gold text-gray-400 transition-colors"
+                >
+                  Carte Privilège
+                </Link>
+              </li>
+              <li>
+                <Link href="/la-cave" className="hover:text-gold text-gray-400 transition-colors">
+                  La Cave
                 </Link>
               </li>
               <li>
@@ -119,7 +127,7 @@ export function Footer() {
             <ul className="space-y-3 text-sm text-gray-400">
               <li>
                 <AddressLink
-                  className="text-gray-400 hover:text-gold"
+                  className="hover:text-gold text-gray-400"
                   iconClassName="text-gold mt-0.5 h-4 w-4"
                   full={true}
                 />
@@ -137,6 +145,27 @@ export function Footer() {
                 </a>
               </li>
             </ul>
+            <h4 className="mt-6 mb-3 font-semibold text-white">Services</h4>
+            <ul className="space-y-2 text-sm">
+              <li>
+                <Link href="/services" className="hover:text-gold text-gray-400 transition-colors">
+                  Livraison & Services
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/plan-acces"
+                  className="hover:text-gold text-gray-400 transition-colors"
+                >
+                  Plan d&apos;accès
+                </Link>
+              </li>
+              <li>
+                <Link href="/paiement" className="hover:text-gold text-gray-400 transition-colors">
+                  Paiement en ligne
+                </Link>
+              </li>
+            </ul>
           </div>
 
           {/* Opening Hours */}
@@ -144,7 +173,7 @@ export function Footer() {
             <h4 className="mb-4 font-semibold text-white">Horaires</h4>
             <div className="text-sm text-gray-400">
               <HoursLink
-                className="text-gray-400 hover:text-gold"
+                className="hover:text-gold text-gray-400"
                 iconClassName="text-gold"
                 compact={false}
               />
