@@ -84,3 +84,6 @@ jobs:
         run: pnpm run build
         env:
           DATABASE_URL: "postgresql://user:password@localhost:5432/cavemarli?schema=public"
+          # Clerk test keys for CI build (use GitHub Secrets for production)
+          NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: "pk_test_ZGFyaW5nLXNlYWd1bGwtNjEuY2xlcmsuYWNjb3VudHMuZGV2JA"
+          CLERK_SECRET_KEY: "sk_test_rDSa6N5r1mjulN8y0dvI4jh25P7UYVGVP9RpecPG2h"
