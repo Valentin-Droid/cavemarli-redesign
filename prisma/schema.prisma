@@ -81,37 +81,11 @@ enum PostStatus {
   ARCHIVED
 }
 
-enum UserRole {
-  ADMIN
-  MANAGER
-}
-
 // ============================================
 // MODELS
 // ============================================
-
-model User {
-  id        String   @id @default(cuid())
-  email     String   @unique
-  password  String   // Hash bcrypt
-
-  // Informations
-  firstName String?
-  lastName  String?
-  role      UserRole @default(MANAGER)
-
-  // Sécurité
-  isActive  Boolean  @default(true)
-  lastLoginAt DateTime?
-
-  // Timestamps
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  @@index([email])
-  @@index([role])
-  @@map("users")
-}
+// Note: User management is handled by Clerk
+// Roles are managed via Clerk's metadata system
 
 model Product {
   id          String          @id @default(cuid())

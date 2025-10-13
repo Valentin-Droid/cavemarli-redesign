@@ -1,26 +1,25 @@
 /**
- * Middleware Next.js pour la protection des routes admin
+ * Middleware Clerk pour l'authentification
+ * Protection des routes admin
  */
 
-import { NextResponse } from "next/server";
-import type { NextRequest } from "next/server";
+import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server";
 
-export function middleware(request: NextRequest) {
-  const { pathname } = request.nextUrl;
+// Définir les routes admin protégées
+const isProtectedRoute = createRouteMatcher(["/admin(.*)"]);
 
-  // Routes admin protégées (sauf /admin/login)
-  if (pathname.startsWith("/admin") && pathname !== "/admin/login") {
-    // TODO: Vérifier la session NextAuth après installation
-    // Pour l'instant, on laisse passer (à sécuriser)
-    // const token = request.cookies.get("next-auth.session-token");
-    // if (!token) {
-    //   return NextResponse.redirect(new URL("/admin/login", request.url));
-    // }
+export default clerkMiddleware(async (auth, req) => {
+  // Protéger toutes les routes /admin/*
+  if (isProtectedRoute(req)) {
+    await auth.protect();
   }
-
-  return NextResponse.next();
-}
+});
 
 export const config = {
-  matcher: ["/admin/:path*"],
+  matcher: [
+    // Skip Next.js internals and static files
+    "/((?!_next|[^?]*\\.(?:html?|css|js(?!on)|jpe?g|webp|png|gif|svg|ttf|woff2?|ico|csv|docx?|xlsx?|zip|webmanifest)).*)",
+    // Always run for API routes
+    "/(api|trpc)(.*)",
+  ],
 };

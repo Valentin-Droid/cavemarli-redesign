@@ -1,6 +1,6 @@
 /**
  * Layout Admin - Interface de gestion Cave Marli
- * Accessible uniquement aux utilisateurs authentifiés
+ * Accessible uniquement aux utilisateurs authentifiés (protégé par Clerk middleware)
  */
 
 import Link from "next/link";
@@ -13,16 +13,17 @@ import {
   Image as ImageIcon,
   FileText,
   Settings,
-  LogOut,
 } from "lucide-react";
+import { UserButton, currentUser } from "@clerk/nextjs";
+import { NavLink } from "./nav-link";
 
 interface AdminLayoutProps {
   children: React.ReactNode;
 }
 
-export default function AdminLayout({ children }: AdminLayoutProps) {
-  // TODO: Récupérer la session utilisateur avec NextAuth
-  // const session = await getServerSession(authConfig);
+export default async function AdminLayout({ children }: AdminLayoutProps) {
+  // Récupérer l'utilisateur authentifié via Clerk
+  const user = await currentUser();
 
   return (
     <div className="flex h-screen bg-gray-100">
@@ -78,21 +79,25 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
             </div>
           </nav>
 
-          {/* User info & Logout */}
+          {/* User info avec Clerk UserButton */}
           <div className="border-t p-4">
             <div className="mb-3 flex items-center space-x-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-500 font-semibold text-white">
-                GM
-              </div>
+              <UserButton
+                appearance={{
+                  elements: {
+                    avatarBox: "h-10 w-10",
+                  },
+                }}
+              />
               <div className="min-w-0 flex-1">
-                <p className="truncate text-sm font-medium text-gray-900">Gérant Cave Marli</p>
-                <p className="truncate text-xs text-gray-500">admin@cavemarli.eu</p>
+                <p className="truncate text-sm font-medium text-gray-900">
+                  {user?.firstName || user?.emailAddresses[0].emailAddress}
+                </p>
+                <p className="truncate text-xs text-gray-500">
+                  {user?.emailAddresses[0].emailAddress}
+                </p>
               </div>
             </div>
-            <button className="flex w-full items-center space-x-2 rounded-lg px-3 py-2 text-sm text-gray-700 hover:bg-gray-100">
-              <LogOut size={18} />
-              <span>Se déconnecter</span>
-            </button>
           </div>
         </div>
       </aside>
@@ -102,28 +107,5 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
         <div className="container mx-auto px-6 py-8">{children}</div>
       </main>
     </div>
-  );
-}
-
-interface NavLinkProps {
-  href: string;
-  icon: React.ReactNode;
-  children: React.ReactNode;
-}
-
-function NavLink({ href, icon, children }: NavLinkProps) {
-  // TODO: Utiliser usePathname() pour activer le lien actif
-  const isActive = false;
-
-  return (
-    <Link
-      href={href}
-      className={`flex items-center space-x-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
-        isActive ? "bg-blue-50 text-blue-600" : "text-gray-700 hover:bg-gray-100"
-      }`}
-    >
-      <span className={isActive ? "text-blue-600" : "text-gray-500"}>{icon}</span>
-      <span>{children}</span>
-    </Link>
   );
 }
