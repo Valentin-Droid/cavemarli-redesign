@@ -16,7 +16,7 @@ const IMAGE_DIRS = {
   banners: { widths: [1280, 768, 480], quality: { webp: 80, avif: 75, jpeg: 85 } },
   products: { widths: [600, 400, 300], quality: { webp: 80, avif: 75, jpeg: 85 } },
   categories: { widths: [200, 150], quality: { webp: 80, avif: 75, jpeg: 85 } },
-  branding: { widths: [512, 192, 180, 48, 32, 16], quality: { webp: 90, avif: 85 } },
+  branding: { widths: [512, 192, 180, 48, 32, 16], quality: { webp: 90, avif: 85, jpeg: 90 } },
 };
 
 async function optimizeImage(

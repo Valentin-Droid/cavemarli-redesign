@@ -6,7 +6,7 @@
 "use client";
 
 import { useState } from "react";
-import { Save, Settings as SettingsIcon, Globe, Mail, Phone, MapPin, Clock } from "lucide-react";
+import { Save, Settings as SettingsIcon, Globe, Mail, MapPin, Clock } from "lucide-react";
 
 export default function SettingsAdminPage() {
   const [isLoading, setIsLoading] = useState(false);

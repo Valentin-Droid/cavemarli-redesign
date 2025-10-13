@@ -68,6 +68,7 @@ export default async function BlogAdminPage() {
                 {/* Image de couverture */}
                 <div className="h-24 w-32 flex-shrink-0 rounded-lg bg-gray-100">
                   {post.coverImage && (
+                    // eslint-disable-next-line @next/next/no-img-element
                     <img
                       src={post.coverImage}
                       alt={post.coverImageAlt || post.title}

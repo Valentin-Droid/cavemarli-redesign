@@ -100,6 +100,7 @@ export default function GalleryAdminPage() {
               className="group relative overflow-hidden rounded-xl bg-white shadow-sm transition-shadow hover:shadow-md"
             >
               <div className="aspect-square w-full overflow-hidden bg-gray-100">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={image.url}
                   alt={image.alt}
@@ -145,6 +146,7 @@ export default function GalleryAdminPage() {
                 <tr key={image.id} className="hover:bg-gray-50">
                   <td className="px-6 py-4">
                     <div className="h-12 w-12 overflow-hidden rounded-lg bg-gray-100">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src={image.url} alt={image.alt} className="h-full w-full object-cover" />
                     </div>
                   </td>
