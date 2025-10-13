@@ -1,8 +1,10 @@
 import { MapPin, Clock } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-const GOOGLE_MAPS_ADDRESS_URL = "https://www.google.com/maps/search/?api=1&query=Cave+Marli+108+Avenue+Jean+GUITON+17000+La+Rochelle";
-const GOOGLE_MAPS_PLACE_URL = "https://www.google.com/maps/search/?api=1&query=Cave+Marli+La+Rochelle";
+const GOOGLE_MAPS_ADDRESS_URL =
+  "https://www.google.com/maps/search/?api=1&query=Cave+Marli+108+Avenue+Jean+GUITON+17000+La+Rochelle";
+const GOOGLE_MAPS_PLACE_URL =
+  "https://www.google.com/maps/search/?api=1&query=Cave+Marli+La+Rochelle";
 
 interface AddressLinkProps {
   className?: string;
@@ -11,13 +13,18 @@ interface AddressLinkProps {
   full?: boolean;
 }
 
-export function AddressLink({ className, showIcon = true, iconClassName, full = true }: AddressLinkProps) {
+export function AddressLink({
+  className,
+  showIcon = true,
+  iconClassName,
+  full = true,
+}: AddressLinkProps) {
   return (
     <a
       href={GOOGLE_MAPS_ADDRESS_URL}
       target="_blank"
       rel="noopener noreferrer"
-      className={cn("flex items-center gap-2 hover:underline transition-colors", className)}
+      className={cn("flex items-center gap-2 transition-colors hover:underline", className)}
     >
       {showIcon && <MapPin className={cn("h-4 w-4 flex-shrink-0", iconClassName)} />}
       {full ? (
@@ -36,13 +43,18 @@ interface HoursLinkProps {
   compact?: boolean;
 }
 
-export function HoursLink({ className, showIcon = true, iconClassName, compact = false }: HoursLinkProps) {
+export function HoursLink({
+  className,
+  showIcon = true,
+  iconClassName,
+  compact = false,
+}: HoursLinkProps) {
   return (
     <a
       href={GOOGLE_MAPS_PLACE_URL}
       target="_blank"
       rel="noopener noreferrer"
-      className={cn("flex items-center gap-2 hover:underline transition-colors", className)}
+      className={cn("flex items-center gap-2 transition-colors hover:underline", className)}
       title="Voir les horaires sur Google Maps"
     >
       {showIcon && <Clock className={cn("h-4 w-4 flex-shrink-0", iconClassName)} />}

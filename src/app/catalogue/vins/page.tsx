@@ -57,7 +57,7 @@ export default function VinsPage() {
       <section className="from-bordeaux-primary to-bordeaux-dark bg-gradient-to-br py-16 text-white md:py-24">
         <div className="container">
           <div className="mx-auto max-w-4xl text-center">
-            <Badge className="mb-4 bg-gold text-charcoal">Plus de 500 références</Badge>
+            <Badge className="bg-gold text-charcoal mb-4">Plus de 500 références</Badge>
             <h1 className="mb-6 text-4xl font-bold md:text-5xl">Notre sélection de vins</h1>
             <p className="mb-8 text-lg text-gray-200">
               Découvrez notre collection de vins français et internationaux, soigneusement

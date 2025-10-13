@@ -51,7 +51,7 @@ export default function SpiritueuxPage() {
       <section className="from-bordeaux-primary to-bordeaux-dark bg-gradient-to-br py-16 text-white md:py-24">
         <div className="container">
           <div className="mx-auto max-w-4xl text-center">
-            <Badge className="mb-4 bg-gold text-charcoal">Plus de 200 références</Badge>
+            <Badge className="bg-gold text-charcoal mb-4">Plus de 200 références</Badge>
             <h1 className="mb-6 text-4xl font-bold md:text-5xl">Notre sélection de spiritueux</h1>
             <p className="mb-8 text-lg text-gray-200">
               Découvrez notre collection de spiritueux d&apos;exception, whiskies, rhums, cognacs et
@@ -139,9 +139,9 @@ export default function SpiritueuxPage() {
               </CardHeader>
               <CardContent className="space-y-4">
                 <p className="text-foreground">
-                  Fabrice RABOTEAU organise régulièrement des dégustations thématiques pour vous faire
-                  découvrir l&apos;univers des spiritueux : tours du monde whisky, rhums d&apos;exception,
-                  cognacs millésimés et bien plus encore.
+                  Fabrice RABOTEAU organise régulièrement des dégustations thématiques pour vous
+                  faire découvrir l&apos;univers des spiritueux : tours du monde whisky, rhums
+                  d&apos;exception, cognacs millésimés et bien plus encore.
                 </p>
                 <ul className="text-muted-foreground space-y-2">
                   <li className="flex items-start gap-2">

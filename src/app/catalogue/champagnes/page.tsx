@@ -51,7 +51,7 @@ export default function ChampagnesPage() {
       <section className="from-bordeaux-primary to-bordeaux-dark bg-gradient-to-br py-16 text-white md:py-24">
         <div className="container">
           <div className="mx-auto max-w-4xl text-center">
-            <Badge className="mb-4 bg-gold text-charcoal">50+ cuvées</Badge>
+            <Badge className="bg-gold text-charcoal mb-4">50+ cuvées</Badge>
             <h1 className="mb-6 text-4xl font-bold md:text-5xl">Notre sélection de champagnes</h1>
             <p className="mb-8 text-lg text-gray-200">
               Découvrez notre collection de champagnes, des grandes maisons prestigieuses aux
