@@ -51,15 +51,44 @@ export async function PUT(request: NextRequest, { params }: { params: Promise<{ 
           .replace(/^-+|-+$/g, "")
       : undefined;
 
+    // Prepare update data
+    const updateData: any = {};
+
+    // Handle each field individually to avoid spreading undefined values
+    if (body.title !== undefined) updateData.title = body.title;
+    if (body.description !== undefined) updateData.description = body.description;
+    if (body.type !== undefined) updateData.type = body.type;
+    if (body.status !== undefined) updateData.status = body.status;
+    if (body.location !== undefined) updateData.location = body.location;
+    if (body.imageUrl !== undefined) updateData.imageUrl = body.imageUrl;
+    if (body.imageAlt !== undefined) updateData.imageAlt = body.imageAlt;
+    if (body.featured !== undefined) updateData.featured = body.featured;
+    if (body.isFree !== undefined) updateData.isFree = body.isFree;
+
+    // Handle dates
+    if (body.startDate && body.startTime) {
+      updateData.startDate = new Date(`${body.startDate}T${body.startTime}:00.000Z`);
+    }
+    if (body.endDate && body.endTime) {
+      updateData.endDate = new Date(`${body.endDate}T${body.endTime}:00.000Z`);
+    }
+
+    // Handle numeric fields
+    if (body.maxAttendees) {
+      updateData.maxAttendees = parseInt(body.maxAttendees);
+    }
+    if (body.price !== undefined) {
+      updateData.price = body.price ? parseFloat(body.price) : null;
+    }
+
+    // Add slug if generated
+    if (slug) {
+      updateData.slug = slug;
+    }
+
     const event = await db.event.update({
       where: { id },
-      data: {
-        ...body,
-        ...(slug && { slug }),
-        date: body.date ? new Date(body.date) : undefined,
-        maxParticipants: body.maxParticipants ? parseInt(body.maxParticipants) : null,
-        price: body.price ? parseFloat(body.price) : null,
-      },
+      data: updateData,
     });
 
     return NextResponse.json(event);

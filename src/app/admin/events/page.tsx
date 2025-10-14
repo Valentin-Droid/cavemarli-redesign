@@ -120,12 +120,20 @@ export default async function EventsAdminPage() {
                 ) : (
                   <p className="text-lg font-semibold text-green-600">Gratuit</p>
                 )}
-                <Link
-                  href={`/admin/events/${event.id}/edit`}
-                  className="text-sm font-medium text-blue-600 hover:text-blue-700"
-                >
-                  Modifier
-                </Link>
+                <div className="flex items-center space-x-3">
+                  <Link
+                    href={`/admin/events/${event.id}/bookings`}
+                    className="text-sm font-medium text-orange-600 hover:text-orange-700"
+                  >
+                    Réservations ({event.currentAttendees})
+                  </Link>
+                  <Link
+                    href={`/admin/events/${event.id}/edit`}
+                    className="text-sm font-medium text-blue-600 hover:text-blue-700"
+                  >
+                    Modifier
+                  </Link>
+                </div>
               </div>
             </div>
           </div>

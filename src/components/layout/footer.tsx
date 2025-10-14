@@ -20,8 +20,14 @@ export function Footer() {
               Inscrivez-vous à notre newsletter pour recevoir nos offres exclusives et les dates de
               nos prochaines dégustations
             </p>
-            <form className="flex gap-2">
-              <Input type="email" placeholder="Votre adresse email" className="bg-white" required />
+            <form className="flex gap-2" autoComplete="off">
+              <Input
+                type="email"
+                placeholder="Votre adresse email"
+                className="bg-white"
+                autoComplete="off"
+                required
+              />
               <Button type="submit" variant="secondary">
                 S&apos;inscrire
               </Button>

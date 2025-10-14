@@ -31,11 +31,12 @@ export default function PlanAccesPage() {
         <div className="container">
           <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-2">
             {/* Map */}
-            <div className="overflow-hidden rounded-xl border-2 shadow-lg">
+            <div className="h-full min-h-[450px] overflow-hidden rounded-xl border-2 shadow-lg">
               <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2759.8!2d-1.1508!3d46.1591!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDbCsDA5JzMyLjgiTiAxwrAwOScwMi45Ilc!5e0!3m2!1sfr!2sfr!4v1234567890123!5m2!1sfr!2sfr"
+                src="https://maps.google.com/maps?q=108+Avenue+Jean+GUITON,+17000+La+Rochelle&t=&z=15&ie=UTF8&iwloc=&output=embed"
                 width="100%"
-                height="450"
+                height="100%"
+                className="h-full min-h-[450px]"
                 style={{ border: 0 }}
                 allowFullScreen
                 loading="lazy"

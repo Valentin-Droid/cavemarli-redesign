@@ -127,6 +127,14 @@ export function Header() {
 
                 <NavigationMenuItem>
                   <NavigationMenuLink asChild>
+                    <Link href="/blog" className={navigationMenuTriggerStyle()}>
+                      Blog
+                    </Link>
+                  </NavigationMenuLink>
+                </NavigationMenuItem>
+
+                <NavigationMenuItem>
+                  <NavigationMenuLink asChild>
                     <Link href="/contact" className={navigationMenuTriggerStyle()}>
                       Contact
                     </Link>
@@ -209,6 +217,13 @@ export function Header() {
               onClick={() => setMobileMenuOpen(false)}
             >
               La Cave
+            </Link>
+            <Link
+              href="/blog"
+              className="hover:bg-accent rounded-md px-3 py-2 text-sm font-medium transition-colors"
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              Blog
             </Link>
             <Link
               href="/contact"

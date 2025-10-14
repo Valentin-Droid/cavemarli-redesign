@@ -19,11 +19,9 @@ interface ImageUploadProps {
 export function ImageUpload({ value, onChange, folder = "products", label }: ImageUploadProps) {
   const [isUploading, setIsUploading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [isDragging, setIsDragging] = useState(false);
 
-  async function handleFileChange(e: React.ChangeEvent<HTMLInputElement>) {
-    const file = e.target.files?.[0];
-    if (!file) return;
-
+  async function uploadFile(file: File) {
     setIsUploading(true);
     setError(null);
 
@@ -51,7 +49,45 @@ export function ImageUpload({ value, onChange, folder = "products", label }: Ima
     }
   }
 
-  function handleRemove() {
+  async function handleFileChange(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    await uploadFile(file);
+  }
+
+  function handleDragOver(e: React.DragEvent) {
+    e.preventDefault();
+    e.stopPropagation();
+    setIsDragging(true);
+  }
+
+  function handleDragLeave(e: React.DragEvent) {
+    e.preventDefault();
+    e.stopPropagation();
+    setIsDragging(false);
+  }
+
+  async function handleDrop(e: React.DragEvent) {
+    e.preventDefault();
+    e.stopPropagation();
+    setIsDragging(false);
+
+    const file = e.dataTransfer.files?.[0];
+    if (!file) return;
+
+    // Validate file type
+    const allowedTypes = ["image/jpeg", "image/jpg", "image/png", "image/webp", "image/gif"];
+    if (!allowedTypes.includes(file.type)) {
+      setError("Type de fichier non autorisé. Utilisez JPG, PNG, WebP ou GIF");
+      return;
+    }
+
+    await uploadFile(file);
+  }
+
+  function handleRemove(e: React.MouseEvent) {
+    e.preventDefault();
+    e.stopPropagation();
     onChange("");
   }
 
@@ -81,9 +117,16 @@ export function ImageUpload({ value, onChange, folder = "products", label }: Ima
         </div>
       ) : (
         <div>
-          <label
-            htmlFor={`image-upload-${folder}`}
-            className="flex h-48 w-full cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed border-gray-300 transition-colors hover:border-blue-500 hover:bg-gray-50"
+          <div
+            onDragOver={handleDragOver}
+            onDragLeave={handleDragLeave}
+            onDrop={handleDrop}
+            className={`flex h-48 w-full flex-col items-center justify-center rounded-lg border-2 border-dashed transition-colors ${
+              isDragging
+                ? "border-blue-500 bg-blue-50"
+                : "border-gray-300 hover:border-blue-500 hover:bg-gray-50"
+            } ${isUploading ? "cursor-wait opacity-50" : "cursor-pointer"}`}
+            onClick={() => !isUploading && document.getElementById(`image-upload-${folder}`)?.click()}
           >
             {isUploading ? (
               <div className="flex flex-col items-center space-y-2">
@@ -91,10 +134,12 @@ export function ImageUpload({ value, onChange, folder = "products", label }: Ima
                 <p className="text-sm text-gray-600">Upload en cours...</p>
               </div>
             ) : (
-              <div className="flex flex-col items-center space-y-2">
+              <div className="flex flex-col items-center space-y-2 pointer-events-none">
                 <Upload className="text-gray-400" size={32} />
-                <p className="text-sm text-gray-600">Cliquez pour uploader une image</p>
-                <p className="text-xs text-gray-500">JPG, PNG, WebP ou GIF (max 5MB)</p>
+                <p className="text-sm text-gray-600">
+                  {isDragging ? "Déposez l'image ici" : "Cliquez ou glissez une image"}
+                </p>
+                <p className="text-xs text-gray-500">JPG, PNG, WebP ou GIF (max 2MB)</p>
               </div>
             )}
             <input
@@ -105,7 +150,7 @@ export function ImageUpload({ value, onChange, folder = "products", label }: Ima
               disabled={isUploading}
               className="hidden"
             />
-          </label>
+          </div>
 
           {error && <p className="mt-2 text-sm text-red-600">{error}</p>}
         </div>

@@ -1,51 +1,30 @@
-import type { Metadata } from "next";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { CreditCard, Gift, Users, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Check, CreditCard, Calendar, ArrowRight, Info } from "lucide-react";
+import type { Metadata } from "next";
+import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Paiement en ligne | Cave Marli",
+  title: "Réservations & Tarifs | Cave Marli",
   description:
-    "Achetez vos dégustations et bons cadeaux en ligne via PayPal. Réservez vos places pour les Tours du Monde des Whiskies et Rhums.",
+    "Découvrez nos forfaits de dégustations et réservez votre place en ligne. Paiement sécurisé par Stripe.",
 };
 
-const tastingOptions = [
+const pricingInfo = [
   {
-    name: "1 dégustation",
+    name: "Tarif par personne",
     price: "49,50€",
-    description: "Une séance de dégustation (Rhum, Whisky ou Gin)",
-  },
-  {
-    name: "2 dégustations",
-    price: "94,00€",
-    description: "Deux séances de dégustation au choix",
-  },
-  {
-    name: "3 dégustations",
-    price: "141,00€",
-    description: "Trois séances de dégustation au choix",
+    description: "Tour du Monde des Whiskies ou Rhums",
+    features: [
+      "2 heures de dégustation",
+      "5 références sélectionnées",
+      "Assiette charcuterie & fromage",
+      "Livret de production",
+      "Remise de 10% le soir même",
+    ],
   },
 ];
-
-const giftOptions = [
-  {
-    name: "Bon cadeau 30€",
-    price: "30,00€",
-    description: "À utiliser pour tout achat en boutique",
-  },
-  {
-    name: "Bon cadeau 50€",
-    price: "50,00€",
-    description: "À utiliser pour tout achat en boutique",
-  },
-];
-
-const accompanyingPerson = {
-  name: "Personne accompagnante",
-  price: "25,00€",
-  description: "Pour accompagner lors d'une dégustation",
-};
 
 export default function PaiementPage() {
   return (
@@ -55,130 +34,70 @@ export default function PaiementPage() {
         <div className="container">
           <div className="mx-auto max-w-4xl text-center">
             <Badge className="mb-4" variant="secondary">
-              Paiement sécurisé
+              Réservation en ligne
             </Badge>
             <h1 className="text-charcoal mb-6 text-4xl font-bold md:text-5xl lg:text-6xl">
-              Paiement en ligne €€€€
+              Réservations & Tarifs
             </h1>
             <p className="text-slate mx-auto mb-8 max-w-3xl text-lg md:text-xl">
-              Achetez vos dégustations et bons cadeaux en ligne de manière simple et sécurisée via
-              PayPal.
+              Découvrez nos forfaits de dégustations et réservez votre place en toute simplicité.
+              Paiement 100% sécurisé par Stripe.
             </p>
+            <Button asChild size="lg" className="gap-2">
+              <Link href="/degustations">
+                <Calendar className="h-5 w-5" />
+                Voir les dates et réserver
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </Button>
           </div>
         </div>
       </section>
 
-      {/* Tasting Packages Section */}
+      {/* Pricing Section */}
       <section className="bg-white py-16 md:py-24">
         <div className="container">
           <div className="mb-12 text-center">
-            <h2 className="text-charcoal mb-4 text-3xl font-bold md:text-4xl">
-              Forfaits Dégustations
-            </h2>
+            <h2 className="text-charcoal mb-4 text-3xl font-bold md:text-4xl">Nos Tarifs</h2>
             <p className="text-slate mx-auto max-w-2xl text-lg">
-              Réservez vos places pour les dégustations Tour du Monde des Whiskies, Rhums ou Gins
+              Un tarif unique pour une expérience complète et conviviale
             </p>
           </div>
 
-          <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-3">
-            {tastingOptions.map((option, index) => (
+          <div className="mx-auto max-w-2xl">
+            {pricingInfo.map((item, index) => (
               <Card
                 key={index}
-                className="hover:border-bordeaux-primary border-2 transition-all hover:shadow-lg"
+                className="border-bordeaux-primary/20 border-2 shadow-lg"
               >
-                <CardHeader>
-                  <div className="from-bordeaux-primary to-bordeaux-dark mb-4 inline-flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br">
-                    <CreditCard className="h-6 w-6 text-white" />
-                  </div>
-                  <CardTitle className="text-2xl">{option.name}</CardTitle>
-                  <CardDescription className="text-base">{option.description}</CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <div className="mb-6">
-                    <div className="text-bordeaux-primary mb-2 text-3xl font-bold">
-                      {option.price}
+                <CardHeader className="from-bordeaux-primary/5 to-gold/5 bg-gradient-to-br">
+                  <div className="mb-4 flex items-center justify-between">
+                    <div className="from-bordeaux-primary to-bordeaux-dark flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br">
+                      <CreditCard className="h-7 w-7 text-white" />
                     </div>
-                    <ul className="text-slate space-y-2 text-sm">
-                      <li className="flex items-start gap-2">
-                        <Check className="text-bordeaux-primary mt-0.5 h-4 w-4 flex-shrink-0" />
-                        <span>2 heures de dégustation</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <Check className="text-bordeaux-primary mt-0.5 h-4 w-4 flex-shrink-0" />
-                        <span>5 dégustations</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <Check className="text-bordeaux-primary mt-0.5 h-4 w-4 flex-shrink-0" />
-                        <span>Assiette charcuterie & fromage</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <Check className="text-bordeaux-primary mt-0.5 h-4 w-4 flex-shrink-0" />
-                        <span>Livret de production</span>
-                      </li>
-                    </ul>
+                    <div className="text-right">
+                      <div className="text-gold text-4xl font-bold">{item.price}</div>
+                      <div className="text-muted-foreground text-sm">par personne</div>
+                    </div>
                   </div>
-                  <Button className="w-full" variant="outline">
-                    Acheter avec PayPal
-                  </Button>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-
-          {/* Accompanying Person */}
-          <div className="mx-auto mt-8 max-w-2xl">
-            <Card className="border-gold/30 border-2">
-              <CardHeader>
-                <div className="flex items-start gap-4">
-                  <div className="from-gold to-gold-dark flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-gradient-to-br">
-                    <Users className="h-6 w-6 text-white" />
-                  </div>
-                  <div>
-                    <CardTitle className="text-xl">{accompanyingPerson.name}</CardTitle>
-                    <CardDescription>{accompanyingPerson.description}</CardDescription>
-                  </div>
-                </div>
-              </CardHeader>
-              <CardContent>
-                <div className="flex items-center justify-between">
-                  <div className="text-gold text-2xl font-bold">{accompanyingPerson.price}</div>
-                  <Button variant="outline">Acheter avec PayPal</Button>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
-        </div>
-      </section>
-
-      {/* Gift Cards Section */}
-      <section className="from-gold-light/20 to-bordeaux-primary/5 bg-gradient-to-br py-16 md:py-24">
-        <div className="container">
-          <div className="mb-12 text-center">
-            <h2 className="text-charcoal mb-4 text-3xl font-bold md:text-4xl">Bons Cadeaux</h2>
-            <p className="text-slate mx-auto max-w-2xl text-lg">
-              Offrez un bon cadeau à utiliser pour tout achat en boutique
-            </p>
-          </div>
-
-          <div className="mx-auto grid max-w-4xl gap-6 md:grid-cols-2">
-            {giftOptions.map((option, index) => (
-              <Card
-                key={index}
-                className="hover:border-gold border-2 transition-all hover:shadow-lg"
-              >
-                <CardHeader>
-                  <div className="from-gold to-gold-dark mb-4 inline-flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br">
-                    <Gift className="h-6 w-6 text-white" />
-                  </div>
-                  <CardTitle className="text-2xl">{option.name}</CardTitle>
-                  <CardDescription className="text-base">{option.description}</CardDescription>
+                  <CardTitle className="text-2xl">{item.name}</CardTitle>
+                  <CardDescription className="text-base">{item.description}</CardDescription>
                 </CardHeader>
-                <CardContent>
-                  <div className="mb-6">
-                    <div className="text-gold text-3xl font-bold">{option.price}</div>
-                  </div>
-                  <Button className="w-full" variant="outline">
-                    Acheter avec PayPal
+                <CardContent className="pt-6">
+                  <h3 className="mb-4 font-semibold text-gray-900">Ce qui est inclus :</h3>
+                  <ul className="mb-6 space-y-3">
+                    {item.features.map((feature, idx) => (
+                      <li key={idx} className="flex items-start gap-2">
+                        <Check className="text-bordeaux-primary mt-0.5 h-5 w-5 flex-shrink-0" />
+                        <span className="text-slate">{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <Button asChild className="w-full" size="lg">
+                    <Link href="/degustations">
+                      Choisir une date
+                      <ArrowRight className="ml-2 h-4 w-4" />
+                    </Link>
                   </Button>
                 </CardContent>
               </Card>
@@ -187,41 +106,70 @@ export default function PaiementPage() {
         </div>
       </section>
 
-      {/* Payment Info */}
-      <section className="bg-white py-16 md:py-24">
+      {/* How it works */}
+      <section className="from-gray-50 to-gray-100 bg-gradient-to-br py-16 md:py-24">
         <div className="container">
           <div className="mx-auto max-w-4xl">
-            <Card className="border-bordeaux-primary/20 border-2">
+            <div className="mb-12 text-center">
+              <h2 className="text-charcoal mb-4 text-3xl font-bold">Comment ça marche ?</h2>
+              <p className="text-slate text-lg">
+                Réservez votre dégustation en quelques clics
+              </p>
+            </div>
+
+            <div className="grid gap-6 md:grid-cols-3">
+              <Card>
+                <CardContent className="pt-6">
+                  <div className="from-bordeaux-primary to-bordeaux-dark mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br">
+                    <Calendar className="h-6 w-6 text-white" />
+                  </div>
+                  <h3 className="mb-2 text-lg font-semibold">1. Choisissez une date</h3>
+                  <p className="text-muted-foreground text-sm">
+                    Consultez le calendrier et sélectionnez la date qui vous convient
+                  </p>
+                </CardContent>
+              </Card>
+
+              <Card>
+                <CardContent className="pt-6">
+                  <div className="from-gold to-gold-dark mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br">
+                    <CreditCard className="h-6 w-6 text-white" />
+                  </div>
+                  <h3 className="mb-2 text-lg font-semibold">2. Payez en ligne</h3>
+                  <p className="text-muted-foreground text-sm">
+                    Paiement 100% sécurisé par carte bancaire via Stripe
+                  </p>
+                </CardContent>
+              </Card>
+
+              <Card>
+                <CardContent className="pt-6">
+                  <div className="from-bordeaux-primary to-bordeaux-dark mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br">
+                    <Check className="h-6 w-6 text-white" />
+                  </div>
+                  <h3 className="mb-2 text-lg font-semibold">3. Recevez votre confirmation</h3>
+                  <p className="text-muted-foreground text-sm">
+                    Email de confirmation immédiat avec tous les détails
+                  </p>
+                </CardContent>
+              </Card>
+            </div>
+
+            {/* Important Info */}
+            <Card className="border-bordeaux-primary/20 mt-8 border-2">
               <CardHeader>
-                <CardTitle className="text-2xl">Informations importantes</CardTitle>
+                <CardTitle className="flex items-center gap-2">
+                  <Info className="text-bordeaux-primary h-5 w-5" />
+                  Informations importantes
+                </CardTitle>
               </CardHeader>
-              <CardContent className="text-slate space-y-4">
-                <div>
-                  <h4 className="text-charcoal mb-2 font-semibold">Après votre paiement</h4>
-                  <p>
-                    Une fois votre paiement effectué via PayPal, vous devrez remplir un formulaire
-                    avec vos coordonnées (nom, adresse, email, téléphone) et sélectionner vos
-                    préférences de dégustation.
-                  </p>
-                </div>
-                <div>
-                  <h4 className="text-charcoal mb-2 font-semibold">Confirmation</h4>
-                  <p>
-                    Vous recevrez une confirmation par email avec les détails de votre réservation.
-                    Consultez le calendrier pour choisir vos dates de dégustation.
-                  </p>
-                </div>
-                <div>
-                  <h4 className="text-charcoal mb-2 font-semibold">Conditions</h4>
-                  <ul className="list-inside list-disc space-y-1">
-                    <li>Dégustations disponibles toute l&apos;année sauf juillet et août</li>
-                    <li>Annulation possible avec préavis de 72 heures</li>
-                    <li>
-                      En cas d&apos;absence, le billet se transforme en avoir de 47€ pour achat en
-                      boutique
-                    </li>
-                  </ul>
-                </div>
+              <CardContent className="text-slate space-y-3">
+                <ul className="list-inside list-disc space-y-2">
+                  <li>Dégustations disponibles toute l&apos;année sauf juillet et août</li>
+                  <li>Annulation possible avec préavis de 72 heures</li>
+                  <li>Confirmation envoyée par email immédiatement après le paiement</li>
+                  <li>Paiement sécurisé par Stripe (carte bancaire, Apple Pay, Google Pay)</li>
+                </ul>
                 <div className="from-bordeaux-primary/10 to-gold/10 mt-6 rounded-lg bg-gradient-to-br p-4">
                   <p className="text-sm">
                     <strong>Besoin d&apos;aide ?</strong> Contactez-nous au{" "}

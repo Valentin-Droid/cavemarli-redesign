@@ -64,6 +64,10 @@ export async function POST(request: NextRequest) {
       data: {
         ...body,
         slug,
+        // Convert empty strings to null for optional enum fields
+        wineType: body.wineType && body.wineType !== "" ? body.wineType : null,
+        region: body.region && body.region !== "" ? body.region : null,
+        // Parse numbers properly
         vintage: body.vintage ? parseInt(body.vintage) : null,
         alcoholContent: body.alcoholContent ? parseFloat(body.alcoholContent) : null,
         volume: body.volume ? parseFloat(body.volume) : null,

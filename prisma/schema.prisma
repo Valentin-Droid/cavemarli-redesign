@@ -206,6 +206,12 @@ model Booking {
   // Statut
   status      BookingStatus @default(PENDING)
 
+  // Paiement
+  stripeSessionId String?     @unique
+  stripePaymentIntentId String?
+  paymentStatus String        @default("pending") // pending, paid, failed, refunded
+  amountPaid  Float?
+
   // Notes
   notes       String?
 
@@ -218,6 +224,7 @@ model Booking {
   @@index([eventId])
   @@index([email])
   @@index([status])
+  @@index([stripeSessionId])
   @@map("bookings")
 }
 

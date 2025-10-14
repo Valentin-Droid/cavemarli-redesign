@@ -4,54 +4,82 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Wine, MapPin, Phone, ArrowRight } from "lucide-react";
 import Link from "next/link";
+import { db } from "@/lib/db";
 
 export const metadata: Metadata = {
   title: "Spiritueux | Cave Marli",
   description:
-    "Plus de 200 références de spiritueux d'exception. Whiskies, rhums, cognacs, armagnacs, gins, vodkas et liqueurs. Dégustations et conseils d'expert.",
+    "Notre sélection de spiritueux d'exception. Whiskies, rhums, cognacs, armagnacs, gins, vodkas et liqueurs. Dégustations et conseils d'expert.",
 };
 
-const spiritueuxCategories = [
-  {
-    region: "Whiskies",
-    description: "Du monde entier, single malts et blends",
-    types: ["Écosse", "Irlande", "Japon", "USA"],
-    count: "80+",
-  },
-  {
-    region: "Rhums",
-    description: "Agricoles et traditionnels d'exception",
-    types: ["Agricoles", "Traditionnels", "Vieux", "XO"],
-    count: "60+",
-  },
-  {
-    region: "Cognacs & Armagnacs",
-    description: "Les grandes maisons et petits producteurs",
-    types: ["VSOP", "XO", "Hors d'âge"],
-    count: "30+",
-  },
-  {
-    region: "Gins & Vodkas",
-    description: "Artisanaux et premiums",
-    types: ["Artisanaux", "Premiums", "Classiques"],
-    count: "20+",
-  },
-  {
-    region: "Liqueurs & Digestifs",
-    description: "Chartreuse, Génépi et spécialités",
-    types: ["Chartreuse", "Génépi", "Liqueurs", "Digestifs"],
-    count: "10+",
-  },
-];
+export default async function SpiritueuxPage() {
+  // Récupérer les comptes réels depuis la base de données
+  const [whiskiesCount, rhumsCount, cognacsArmagnacsCount, ginsVodkasCount, autresCount] =
+    await Promise.all([
+      db.product.count({ where: { category: "WHISKY", inStock: true } }),
+      db.product.count({ where: { category: "RUM", inStock: true } }),
+      db.product.count({
+        where: { category: { in: ["COGNAC", "ARMAGNAC"] }, inStock: true },
+      }),
+      db.product.count({ where: { category: { in: ["GIN", "VODKA"] }, inStock: true } }),
+      db.product.count({
+        where: { category: { in: ["SPIRIT", "OTHER"] }, inStock: true },
+      }),
+    ]);
 
-export default function SpiritueuxPage() {
+  const totalSpirits = await db.product.count({
+    where: {
+      category: { in: ["WHISKY", "RUM", "COGNAC", "ARMAGNAC", "GIN", "VODKA", "SPIRIT", "OTHER"] },
+      inStock: true,
+    },
+  });
+
+  const spiritueuxCategories = [
+    {
+      region: "Whiskies",
+      slug: "whiskies",
+      description: "Du monde entier, single malts et blends",
+      types: ["Écosse", "Irlande", "Japon", "USA"],
+      count: whiskiesCount,
+    },
+    {
+      region: "Rhums",
+      slug: "rhums",
+      description: "Agricoles et traditionnels d'exception",
+      types: ["Agricoles", "Traditionnels", "Vieux", "XO"],
+      count: rhumsCount,
+    },
+    {
+      region: "Cognacs & Armagnacs",
+      slug: "cognacs-armagnacs",
+      description: "Les grandes maisons et petits producteurs",
+      types: ["VSOP", "XO", "Hors d'âge"],
+      count: cognacsArmagnacsCount,
+    },
+    {
+      region: "Gins & Vodkas",
+      slug: "gins-vodkas",
+      description: "Artisanaux et premiums",
+      types: ["Artisanaux", "Premiums", "Classiques"],
+      count: ginsVodkasCount,
+    },
+    {
+      region: "Liqueurs & Digestifs",
+      slug: "autres",
+      description: "Chartreuse, Génépi et spécialités",
+      types: ["Chartreuse", "Génépi", "Liqueurs", "Digestifs"],
+      count: autresCount,
+    },
+  ].filter((cat) => cat.count > 0); // N'afficher que les catégories avec des produits
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
       <section className="from-bordeaux-primary to-bordeaux-dark bg-gradient-to-br py-16 text-white md:py-24">
         <div className="container">
           <div className="mx-auto max-w-4xl text-center">
-            <Badge className="bg-gold text-charcoal mb-4">Plus de 200 références</Badge>
+            <Badge className="bg-gold text-charcoal mb-4">
+              {totalSpirits} spiritueux disponibles
+            </Badge>
             <h1 className="mb-6 text-4xl font-bold md:text-5xl">Notre sélection de spiritueux</h1>
             <p className="mb-8 text-lg text-gray-200">
               Découvrez notre collection de spiritueux d&apos;exception, whiskies, rhums, cognacs et
@@ -96,31 +124,38 @@ export default function SpiritueuxPage() {
 
           <div className="mx-auto grid max-w-6xl gap-6 md:grid-cols-2 lg:grid-cols-3">
             {spiritueuxCategories.map((category) => (
-              <Card
-                key={category.region}
-                className="hover:border-bordeaux-primary group overflow-hidden border-2 transition-all hover:shadow-xl"
-              >
-                <CardHeader>
-                  <div className="mb-3 flex items-center justify-between">
-                    <Wine className="text-bordeaux-primary h-8 w-8" />
-                    <Badge variant="secondary">{category.count} références</Badge>
-                  </div>
-                  <CardTitle className="text-xl">{category.region}</CardTitle>
-                  <CardDescription className="text-base">{category.description}</CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <div className="mb-4 space-y-2">
-                    <p className="text-muted-foreground text-sm font-medium">Sélections :</p>
-                    <div className="flex flex-wrap gap-2">
-                      {category.types.map((type) => (
-                        <Badge key={type} variant="outline" className="text-xs">
-                          {type}
-                        </Badge>
-                      ))}
+              <Link key={category.region} href={`/catalogue/spiritueux/${category.slug}`}>
+                <Card className="hover:border-bordeaux-primary group h-full overflow-hidden border-2 transition-all hover:shadow-xl">
+                  <CardHeader>
+                    <div className="mb-3 flex items-center justify-between">
+                      <Wine className="text-bordeaux-primary h-8 w-8" />
+                      <Badge variant="secondary">
+                        {category.count} {category.count > 1 ? "produits" : "produit"}
+                      </Badge>
                     </div>
-                  </div>
-                </CardContent>
-              </Card>
+                    <CardTitle className="text-xl group-hover:text-bordeaux-primary transition-colors">
+                      {category.region}
+                    </CardTitle>
+                    <CardDescription className="text-base">{category.description}</CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="mb-4 space-y-2">
+                      <p className="text-muted-foreground text-sm font-medium">Sélections :</p>
+                      <div className="flex flex-wrap gap-2">
+                        {category.types.map((type) => (
+                          <Badge key={type} variant="outline" className="text-xs">
+                            {type}
+                          </Badge>
+                        ))}
+                      </div>
+                    </div>
+                    <div className="flex items-center justify-end text-sm font-medium text-bordeaux-primary group-hover:underline">
+                      Voir les produits
+                      <ArrowRight className="ml-1 h-4 w-4" />
+                    </div>
+                  </CardContent>
+                </Card>
+              </Link>
             ))}
           </div>
         </div>
@@ -196,7 +231,7 @@ export default function SpiritueuxPage() {
                 variant="outline"
                 className="border-white/20 bg-white/10 text-white backdrop-blur-sm hover:bg-white/20"
               >
-                <Link href="/contact">
+                <Link href="/plan-acces">
                   <MapPin className="mr-2 h-5 w-5" />
                   Plan d&apos;accès
                 </Link>

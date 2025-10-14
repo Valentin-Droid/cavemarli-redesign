@@ -4,60 +4,122 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Wine, MapPin, Phone, ArrowRight } from "lucide-react";
 import Link from "next/link";
+import { db } from "@/lib/db";
+import { WineRegion } from "@prisma/client";
 
 export const metadata: Metadata = {
   title: "Vins | Cave Marli",
   description:
-    "Plus de 500 références de vins français et internationaux. Bordeaux, Bourgogne, Val de Loire, vins du monde. Conseils personnalisés par notre caviste.",
+    "Notre sélection de vins français et internationaux. Bordeaux, Bourgogne, Val de Loire, vins du monde. Conseils personnalisés par notre caviste.",
 };
 
-const wineCategories = [
-  {
-    region: "Bordeaux",
-    description: "Grands crus classés et crus bourgeois",
-    types: ["Médoc", "Saint-Émilion", "Pomerol", "Graves"],
-    count: "150+",
-  },
-  {
-    region: "Bourgogne",
-    description: "Pinot Noir et Chardonnay d'exception",
-    types: ["Côte de Nuits", "Côte de Beaune", "Chablis"],
-    count: "100+",
-  },
-  {
-    region: "Val de Loire",
-    description: "Fraîcheur et élégance",
-    types: ["Sancerre", "Pouilly-Fumé", "Chinon", "Vouvray"],
-    count: "80+",
-  },
-  {
-    region: "Vallée du Rhône",
-    description: "Puissance et caractère",
-    types: ["Châteauneuf-du-Pape", "Côte-Rôtie", "Hermitage"],
-    count: "70+",
-  },
-  {
-    region: "Champagne",
-    description: "Les grandes maisons",
-    types: ["Brut", "Rosé", "Blanc de Blancs", "Millésimés"],
-    count: "50+",
-  },
-  {
-    region: "Vins du Monde",
-    description: "Italie, Espagne, Portugal, Nouveau Monde",
-    types: ["Rioja", "Chianti", "Barolo", "Californie"],
-    count: "100+",
-  },
-];
+export default async function VinsPage() {
+  // Récupérer les comptes réels depuis la base de données
+  const [
+    bordeauxCount,
+    bourgogneCount,
+    loireCount,
+    rhoneCount,
+    champagneCount,
+    alsaceCount,
+    provenceLanguedocCount,
+    autresCount,
+  ] = await Promise.all([
+    db.product.count({ where: { category: "WINE", region: "BORDEAUX", inStock: true } }),
+    db.product.count({ where: { category: "WINE", region: "BOURGOGNE", inStock: true } }),
+    db.product.count({ where: { category: "WINE", region: "LOIRE", inStock: true } }),
+    db.product.count({
+      where: { category: "WINE", region: "VALLEE_DU_RHONE", inStock: true },
+    }),
+    db.product.count({ where: { category: "WINE", region: "CHAMPAGNE", inStock: true } }),
+    db.product.count({ where: { category: "WINE", region: "ALSACE", inStock: true } }),
+    db.product.count({
+      where: {
+        category: "WINE",
+        region: { in: ["PROVENCE", "LANGUEDOC"] },
+        inStock: true,
+      },
+    }),
+    db.product.count({
+      where: {
+        category: "WINE",
+        region: {
+          in: ["SUD_OUEST", "BEAUJOLAIS", "JURA", "SAVOIE", "CORSE", "INTERNATIONAL", "OTHER"],
+        },
+        inStock: true,
+      },
+    }),
+  ]);
 
-export default function VinsPage() {
+  const totalWines = await db.product.count({ where: { category: "WINE", inStock: true } });
+
+  const wineCategories = [
+    {
+      region: "Bordeaux",
+      slug: "bordeaux",
+      description: "Grands crus classés et crus bourgeois",
+      types: ["Médoc", "Saint-Émilion", "Pomerol", "Graves"],
+      count: bordeauxCount,
+    },
+    {
+      region: "Bourgogne",
+      slug: "bourgogne",
+      description: "Pinot Noir et Chardonnay d'exception",
+      types: ["Côte de Nuits", "Côte de Beaune", "Chablis"],
+      count: bourgogneCount,
+    },
+    {
+      region: "Val de Loire",
+      slug: "loire",
+      description: "Fraîcheur et élégance",
+      types: ["Sancerre", "Pouilly-Fumé", "Chinon", "Vouvray"],
+      count: loireCount,
+    },
+    {
+      region: "Vallée du Rhône",
+      slug: "rhone",
+      description: "Puissance et caractère",
+      types: ["Châteauneuf-du-Pape", "Côte-Rôtie", "Hermitage"],
+      count: rhoneCount,
+    },
+    {
+      region: "Champagne",
+      slug: "champagne",
+      description: "Les grandes maisons",
+      types: ["Brut", "Rosé", "Blanc de Blancs", "Millésimés"],
+      count: champagneCount,
+    },
+    {
+      region: "Alsace",
+      slug: "alsace",
+      description: "Blancs aromatiques",
+      types: ["Riesling", "Gewurztraminer", "Pinot Gris"],
+      count: alsaceCount,
+    },
+    {
+      region: "Provence & Languedoc",
+      slug: "provence-languedoc",
+      description: "Rosés et vins du Sud",
+      types: ["Provence", "Languedoc", "Rosés"],
+      count: provenceLanguedocCount,
+    },
+    {
+      region: "Autres régions",
+      slug: "autres",
+      description: "Autres terroirs et vins du monde",
+      types: ["Sud-Ouest", "Beaujolais", "Jura", "International"],
+      count: autresCount,
+    },
+  ].filter((cat) => cat.count > 0); // N'afficher que les catégories avec des produits
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
       <section className="from-bordeaux-primary to-bordeaux-dark bg-gradient-to-br py-16 text-white md:py-24">
         <div className="container">
           <div className="mx-auto max-w-4xl text-center">
-            <Badge className="bg-gold text-charcoal mb-4">Plus de 500 références</Badge>
+            <Badge className="bg-gold text-charcoal mb-4">
+              {totalWines} {totalWines > 1 ? "vins" : "vin"} disponibles
+            </Badge>
             <h1 className="mb-6 text-4xl font-bold md:text-5xl">Notre sélection de vins</h1>
             <p className="mb-8 text-lg text-gray-200">
               Découvrez notre collection de vins français et internationaux, soigneusement
@@ -100,31 +162,38 @@ export default function VinsPage() {
 
           <div className="mx-auto grid max-w-6xl gap-6 md:grid-cols-2 lg:grid-cols-3">
             {wineCategories.map((category) => (
-              <Card
-                key={category.region}
-                className="hover:border-bordeaux-primary group overflow-hidden border-2 transition-all hover:shadow-xl"
-              >
-                <CardHeader>
-                  <div className="mb-3 flex items-center justify-between">
-                    <Wine className="text-bordeaux-primary h-8 w-8" />
-                    <Badge variant="secondary">{category.count} références</Badge>
-                  </div>
-                  <CardTitle className="text-xl">{category.region}</CardTitle>
-                  <CardDescription className="text-base">{category.description}</CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <div className="mb-4 space-y-2">
-                    <p className="text-muted-foreground text-sm font-medium">Appellations :</p>
-                    <div className="flex flex-wrap gap-2">
-                      {category.types.map((type) => (
-                        <Badge key={type} variant="outline" className="text-xs">
-                          {type}
-                        </Badge>
-                      ))}
+              <Link key={category.region} href={`/catalogue/vins/${category.slug}`}>
+                <Card className="hover:border-bordeaux-primary group h-full overflow-hidden border-2 transition-all hover:shadow-xl">
+                  <CardHeader>
+                    <div className="mb-3 flex items-center justify-between">
+                      <Wine className="text-bordeaux-primary h-8 w-8" />
+                      <Badge variant="secondary">
+                        {category.count} {category.count > 1 ? "vins" : "vin"}
+                      </Badge>
                     </div>
-                  </div>
-                </CardContent>
-              </Card>
+                    <CardTitle className="text-xl group-hover:text-bordeaux-primary transition-colors">
+                      {category.region}
+                    </CardTitle>
+                    <CardDescription className="text-base">{category.description}</CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="mb-4 space-y-2">
+                      <p className="text-muted-foreground text-sm font-medium">Appellations :</p>
+                      <div className="flex flex-wrap gap-2">
+                        {category.types.map((type) => (
+                          <Badge key={type} variant="outline" className="text-xs">
+                            {type}
+                          </Badge>
+                        ))}
+                      </div>
+                    </div>
+                    <div className="flex items-center justify-end text-sm font-medium text-bordeaux-primary group-hover:underline">
+                      Voir les vins
+                      <ArrowRight className="ml-1 h-4 w-4" />
+                    </div>
+                  </CardContent>
+                </Card>
+              </Link>
             ))}
           </div>
         </div>
@@ -199,7 +268,7 @@ export default function VinsPage() {
                 variant="outline"
                 className="border-white/20 bg-white/10 text-white backdrop-blur-sm hover:bg-white/20"
               >
-                <Link href="/contact">
+                <Link href="/plan-acces">
                   <MapPin className="mr-2 h-5 w-5" />
                   Plan d&apos;accès
                 </Link>
