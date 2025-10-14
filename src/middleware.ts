@@ -1,14 +1,17 @@
 /**
  * Middleware Clerk pour l'authentification
- * Protège les routes /admin/*
+ * Protège les routes /admin/* sauf /admin/login
  */
 
 import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server";
 
 const isProtectedRoute = createRouteMatcher(["/admin(.*)"]);
+const isPublicRoute = createRouteMatcher(["/admin/login"]);
 
 export default clerkMiddleware(async (auth, req) => {
-  if (isProtectedRoute(req)) await auth.protect();
+  if (isProtectedRoute(req) && !isPublicRoute(req)) {
+    await auth.protect();
+  }
 });
 
 export const config = {
