@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "postinstall": "prisma generate",
+    "vercel-build": "prisma migrate deploy && next build",
     "prepare": "husky",
     "scrape": "tsx scripts/scraper.ts",
     "optimize-images": "tsx scripts/optimize-images.ts",
