@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 };
 
 export default function ConfirmationPage({
-  searchParams,
+  searchParams: _searchParams,
 }: {
   searchParams: Promise<{ session_id?: string; free?: string }>;
 }) {
@@ -34,7 +34,7 @@ export default function ConfirmationPage({
 
         {/* Confirmation Card */}
         <Card className="mb-8 border-2">
-          <CardHeader className="bg-gradient-to-br from-bordeaux-primary/5 to-gold/5">
+          <CardHeader className="from-bordeaux-primary/5 to-gold/5 bg-gradient-to-br">
             <CardTitle className="text-2xl">Confirmation envoyée</CardTitle>
             <CardDescription>Vérifiez votre boîte email pour tous les détails</CardDescription>
           </CardHeader>
@@ -58,29 +58,31 @@ export default function ConfirmationPage({
                   <ul className="list-inside list-disc space-y-1 text-sm text-gray-600">
                     <li>Conservez votre numéro de réservation</li>
                     <li>Arrivez 10 minutes avant le début</li>
-                    <li>Présentez votre confirmation à l'entrée</li>
+                    <li>Présentez votre confirmation à l&apos;entrée</li>
                   </ul>
                 </div>
               </div>
 
-              <div className="rounded-lg border-2 border-bordeaux-primary/20 bg-gradient-to-br from-bordeaux-primary/5 to-gold/5 p-4">
+              <div className="border-bordeaux-primary/20 from-bordeaux-primary/5 to-gold/5 rounded-lg border-2 bg-gradient-to-br p-4">
                 <h3 className="mb-3 font-semibold text-gray-900">Informations importantes</h3>
                 <ul className="space-y-2 text-sm text-gray-700">
                   <li className="flex items-start gap-2">
                     <span className="text-bordeaux-primary">•</span>
                     <span>
-                      En cas d'empêchement, contactez-nous au moins 72h à l'avance pour une
-                      annulation
+                      En cas d&apos;empêchement, contactez-nous au moins 72h à l&apos;avance pour
+                      une annulation
                     </span>
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="text-bordeaux-primary">•</span>
-                    <span>Vous bénéficierez d'une remise de 10% sur vos achats le soir même</span>
+                    <span>
+                      Vous bénéficierez d&apos;une remise de 10% sur vos achats le soir même
+                    </span>
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="text-bordeaux-primary">•</span>
                     <span>
-                      L'assiette charcuterie & fromage ainsi que le livret de production sont
+                      L&apos;assiette charcuterie & fromage ainsi que le livret de production sont
                       inclus
                     </span>
                   </li>
@@ -95,7 +97,7 @@ export default function ConfirmationPage({
           <Button asChild size="lg">
             <Link href="/">
               <Home className="mr-2 h-5 w-5" />
-              Retour à l'accueil
+              Retour à l&apos;accueil
             </Link>
           </Button>
           <Button asChild size="lg" variant="outline">

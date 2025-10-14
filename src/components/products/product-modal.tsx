@@ -138,7 +138,7 @@ export function ProductModal({ product, isOpen, onClose }: ProductModalProps) {
             <div>
               <h2 className="mb-2 text-3xl font-bold text-gray-900">{product.name}</h2>
               {product.price ? (
-                <p className="text-3xl font-bold text-bordeaux-primary">
+                <p className="text-bordeaux-primary text-3xl font-bold">
                   {product.price.toFixed(2)} €
                 </p>
               ) : (
@@ -149,16 +149,16 @@ export function ProductModal({ product, isOpen, onClose }: ProductModalProps) {
             {/* Description */}
             {product.description && (
               <div>
-                <h3 className="mb-2 text-sm font-semibold uppercase tracking-wide text-gray-500">
+                <h3 className="mb-2 text-sm font-semibold tracking-wide text-gray-500 uppercase">
                   Description
                 </h3>
-                <p className="text-gray-700 leading-relaxed">{product.description}</p>
+                <p className="leading-relaxed text-gray-700">{product.description}</p>
               </div>
             )}
 
             {/* Details */}
             <div className="space-y-3 border-t border-gray-200 pt-6">
-              <h3 className="mb-3 text-sm font-semibold uppercase tracking-wide text-gray-500">
+              <h3 className="mb-3 text-sm font-semibold tracking-wide text-gray-500 uppercase">
                 Caractéristiques
               </h3>
 
@@ -198,7 +198,7 @@ export function ProductModal({ product, isOpen, onClose }: ProductModalProps) {
                 <div className="flex items-center gap-3">
                   <Award size={18} className="text-gray-400" />
                   <div>
-                    <p className="text-xs text-gray-500">Degré d'alcool</p>
+                    <p className="text-xs text-gray-500">Degré d&apos;alcool</p>
                     <p className="font-medium text-gray-900">{product.alcoholContent}% vol.</p>
                   </div>
                 </div>
@@ -213,9 +213,7 @@ export function ProductModal({ product, isOpen, onClose }: ProductModalProps) {
                   <span className="ml-2">05 46 45 38 68</span>
                 </a>
               </Button>
-              <p className="mt-3 text-center text-sm text-gray-500">
-                Ou venez nous voir à la cave
-              </p>
+              <p className="mt-3 text-center text-sm text-gray-500">Ou venez nous voir à la cave</p>
             </div>
           </div>
         </div>

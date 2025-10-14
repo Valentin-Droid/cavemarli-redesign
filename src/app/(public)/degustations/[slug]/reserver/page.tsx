@@ -8,11 +8,7 @@ import { db } from "@/lib/db";
 import { Calendar, MapPin, Users, Euro } from "lucide-react";
 import { BookingForm } from "./booking-form";
 
-export default async function ReserverPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+export default async function ReserverPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
 
   const event = await db.event.findUnique({
@@ -39,7 +35,9 @@ export default async function ReserverPage({
           {/* Event Info */}
           <div className="space-y-6 lg:col-span-1">
             <div className="rounded-xl bg-white p-6 shadow-sm">
-              <h2 className="mb-4 text-lg font-semibold text-gray-900">Détails de l'événement</h2>
+              <h2 className="mb-4 text-lg font-semibold text-gray-900">
+                Détails de l&apos;événement
+              </h2>
 
               <div className="space-y-4">
                 <div className="flex items-start space-x-3">
@@ -115,11 +113,9 @@ export default async function ReserverPage({
 
               {isFull ? (
                 <div className="rounded-lg bg-red-50 p-4 text-center">
-                  <p className="font-medium text-red-800">
-                    Désolé, cet événement est complet.
-                  </p>
+                  <p className="font-medium text-red-800">Désolé, cet événement est complet.</p>
                   <p className="mt-1 text-sm text-red-600">
-                    Contactez-nous pour être mis sur liste d'attente.
+                    Contactez-nous pour être mis sur liste d&apos;attente.
                   </p>
                 </div>
               ) : (

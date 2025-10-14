@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { Home, Search, ArrowLeft } from "lucide-react";
+import { Home, Search } from "lucide-react";
 
 export default function NotFound() {
   return (
@@ -8,9 +8,7 @@ export default function NotFound() {
       <div className="mx-auto max-w-2xl text-center">
         <div className="mb-8">
           <h1 className="text-bordeaux-primary mb-4 text-9xl font-bold">404</h1>
-          <h2 className="text-charcoal mb-4 text-3xl font-bold md:text-4xl">
-            Page non trouvée
-          </h2>
+          <h2 className="text-charcoal mb-4 text-3xl font-bold md:text-4xl">Page non trouvée</h2>
           <p className="text-muted-foreground text-lg">
             Désolé, la page que vous recherchez n&apos;existe pas ou a été déplacée.
           </p>
@@ -37,27 +35,21 @@ export default function NotFound() {
             className="border-border hover:border-bordeaux-primary rounded-lg border-2 p-4 transition-all hover:shadow-lg"
           >
             <h3 className="mb-2 font-semibold">Vins</h3>
-            <p className="text-muted-foreground text-sm">
-              Découvrez notre sélection de vins
-            </p>
+            <p className="text-muted-foreground text-sm">Découvrez notre sélection de vins</p>
           </Link>
           <Link
             href="/catalogue/champagnes"
             className="border-border hover:border-bordeaux-primary rounded-lg border-2 p-4 transition-all hover:shadow-lg"
           >
             <h3 className="mb-2 font-semibold">Champagnes</h3>
-            <p className="text-muted-foreground text-sm">
-              Les grandes maisons
-            </p>
+            <p className="text-muted-foreground text-sm">Les grandes maisons</p>
           </Link>
           <Link
             href="/catalogue/spiritueux"
             className="border-border hover:border-bordeaux-primary rounded-lg border-2 p-4 transition-all hover:shadow-lg"
           >
             <h3 className="mb-2 font-semibold">Spiritueux</h3>
-            <p className="text-muted-foreground text-sm">
-              Whiskies, rhums, cognacs...
-            </p>
+            <p className="text-muted-foreground text-sm">Whiskies, rhums, cognacs...</p>
           </Link>
         </div>
       </div>

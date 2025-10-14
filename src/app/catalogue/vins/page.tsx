@@ -5,7 +5,6 @@ import { Badge } from "@/components/ui/badge";
 import { Wine, MapPin, Phone, ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { db } from "@/lib/db";
-import { WineRegion } from "@prisma/client";
 
 export const metadata: Metadata = {
   title: "Vins | Cave Marli",
@@ -171,7 +170,7 @@ export default async function VinsPage() {
                         {category.count} {category.count > 1 ? "vins" : "vin"}
                       </Badge>
                     </div>
-                    <CardTitle className="text-xl group-hover:text-bordeaux-primary transition-colors">
+                    <CardTitle className="group-hover:text-bordeaux-primary text-xl transition-colors">
                       {category.region}
                     </CardTitle>
                     <CardDescription className="text-base">{category.description}</CardDescription>
@@ -187,7 +186,7 @@ export default async function VinsPage() {
                         ))}
                       </div>
                     </div>
-                    <div className="flex items-center justify-end text-sm font-medium text-bordeaux-primary group-hover:underline">
+                    <div className="text-bordeaux-primary flex items-center justify-end text-sm font-medium group-hover:underline">
                       Voir les vins
                       <ArrowRight className="ml-1 h-4 w-4" />
                     </div>

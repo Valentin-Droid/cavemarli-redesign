@@ -5,7 +5,6 @@
 "use client";
 
 import { useState } from "react";
-import { loadStripe } from "@stripe/stripe-js";
 import { Loader2 } from "lucide-react";
 
 interface BookingFormProps {

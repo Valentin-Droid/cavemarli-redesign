@@ -4,7 +4,7 @@
  */
 
 import Link from "next/link";
-import { ArrowLeft, Calendar, Users, CheckCircle, Clock, XCircle } from "lucide-react";
+import { ArrowLeft, Calendar, Users, CheckCircle, Clock } from "lucide-react";
 import { db } from "@/lib/db";
 import { notFound } from "next/navigation";
 import { BookingsClient } from "./bookings-client";
@@ -110,7 +110,9 @@ export default async function EventBookingsPage({ params }: PageProps) {
         <table className="w-full">
           <thead className="border-b border-gray-200 bg-gray-50">
             <tr>
-              <th className="px-6 py-4 text-left text-sm font-semibold text-gray-900">Participant</th>
+              <th className="px-6 py-4 text-left text-sm font-semibold text-gray-900">
+                Participant
+              </th>
               <th className="px-6 py-4 text-left text-sm font-semibold text-gray-900">Contact</th>
               <th className="px-6 py-4 text-left text-sm font-semibold text-gray-900">Invités</th>
               <th className="px-6 py-4 text-left text-sm font-semibold text-gray-900">Statut</th>
@@ -127,7 +129,7 @@ export default async function EventBookingsPage({ params }: PageProps) {
                       {booking.firstName} {booking.lastName}
                     </p>
                     {booking.notes && (
-                      <p className="mt-1 text-sm text-gray-600 line-clamp-1">{booking.notes}</p>
+                      <p className="mt-1 line-clamp-1 text-sm text-gray-600">{booking.notes}</p>
                     )}
                   </div>
                 </td>
@@ -155,10 +157,7 @@ export default async function EventBookingsPage({ params }: PageProps) {
                   })}
                 </td>
                 <td className="px-6 py-4 text-right">
-                  <BookingsClient
-                    bookingId={booking.id}
-                    currentStatus={booking.status}
-                  />
+                  <BookingsClient bookingId={booking.id} currentStatus={booking.status} />
                 </td>
               </tr>
             ))}
@@ -187,7 +186,7 @@ async function getEventWithBookings(id: string) {
   });
 }
 
-function calculateStats(bookings: any[]) {
+function calculateStats(bookings: Array<{ status: string; numberOfGuests: number }>) {
   const confirmed = bookings.filter((b) => b.status === "CONFIRMED").length;
   const pending = bookings.filter((b) => b.status === "PENDING").length;
   const totalGuests = bookings

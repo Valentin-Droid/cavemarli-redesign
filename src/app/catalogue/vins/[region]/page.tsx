@@ -5,7 +5,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { db } from "@/lib/db";
-import { WineRegion, WineType } from "@prisma/client";
+import { WineRegion } from "@prisma/client";
 import { ProductCard } from "@/components/products/product-card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -13,10 +13,7 @@ import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 
 // Mapping des slugs de régions vers les régions de la base de données
-const regionMap: Record<
-  string,
-  { title: string; regions: WineRegion[]; description: string }
-> = {
+const regionMap: Record<string, { title: string; regions: WineRegion[]; description: string }> = {
   bordeaux: {
     title: "Bordeaux",
     regions: ["BORDEAUX"],
@@ -54,15 +51,7 @@ const regionMap: Record<
   },
   autres: {
     title: "Autres régions",
-    regions: [
-      "SUD_OUEST",
-      "BEAUJOLAIS",
-      "JURA",
-      "SAVOIE",
-      "CORSE",
-      "INTERNATIONAL",
-      "OTHER",
-    ],
+    regions: ["SUD_OUEST", "BEAUJOLAIS", "JURA", "SAVOIE", "CORSE", "INTERNATIONAL", "OTHER"],
     description: "Autres terroirs français et vins du monde",
   },
 };
@@ -87,11 +76,7 @@ export async function generateMetadata({
   };
 }
 
-export default async function WineRegionPage({
-  params,
-}: {
-  params: Promise<{ region: string }>;
-}) {
+export default async function WineRegionPage({ params }: { params: Promise<{ region: string }> }) {
   const { region } = await params;
   const regionInfo = regionMap[region];
 
