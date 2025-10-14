@@ -133,7 +133,7 @@ export default async function SpiritueuxPage() {
                         {category.count} {category.count > 1 ? "produits" : "produit"}
                       </Badge>
                     </div>
-                    <CardTitle className="text-xl group-hover:text-bordeaux-primary transition-colors">
+                    <CardTitle className="group-hover:text-bordeaux-primary text-xl transition-colors">
                       {category.region}
                     </CardTitle>
                     <CardDescription className="text-base">{category.description}</CardDescription>
@@ -149,7 +149,7 @@ export default async function SpiritueuxPage() {
                         ))}
                       </div>
                     </div>
-                    <div className="flex items-center justify-end text-sm font-medium text-bordeaux-primary group-hover:underline">
+                    <div className="text-bordeaux-primary flex items-center justify-end text-sm font-medium group-hover:underline">
                       Voir les produits
                       <ArrowRight className="ml-1 h-4 w-4" />
                     </div>

@@ -84,13 +84,15 @@ La commande affichera le secret du webhook à utiliser.
 ### 2.3 Vérifier l'adresse d'envoi
 
 L'email de confirmation utilise cette adresse :
+
 ```typescript
-from: "Cave Marli <noreply@cavemarli.com>"
+from: "Cave Marli <noreply@cavemarli.com>";
 ```
 
 Assurez-vous que le domaine `cavemarli.com` est vérifié dans Resend, sinon utilisez :
+
 ```typescript
-from: "Cave Marli <onboarding@resend.dev>"  // Pour les tests
+from: "Cave Marli <onboarding@resend.dev>"; // Pour les tests
 ```
 
 ## 🧪 Test du système complet
@@ -104,6 +106,7 @@ pnpm exec prisma studio
 ```
 
 Créez un événement avec :
+
 - **Status** : `PUBLISHED`
 - **Type** : `TASTING`
 - **Price** : `49.50`
@@ -132,6 +135,7 @@ Créez un événement avec :
 ### Les webhooks ne fonctionnent pas en local
 
 1. Vérifiez que Stripe CLI est en cours d'exécution :
+
    ```bash
    stripe listen --forward-to localhost:3000/api/webhooks/stripe
    ```
@@ -142,6 +146,7 @@ Créez un événement avec :
 
 1. Vérifiez que `RESEND_API_KEY` est correctement configurée
 2. Vérifiez les logs de l'API :
+
    ```bash
    # Dans le terminal où tourne pnpm dev
    # Les logs s'afficheront si une erreur se produit

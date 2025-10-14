@@ -2,10 +2,7 @@ import { NextResponse } from "next/server";
 import { auth } from "@clerk/nextjs/server";
 import { db } from "@/lib/db";
 
-export async function PATCH(
-  request: Request,
-  { params }: { params: { id: string } }
-) {
+export async function PATCH(request: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
     const { userId } = await auth();
 
@@ -13,6 +10,7 @@ export async function PATCH(
       return NextResponse.json({ error: "Non autorisé" }, { status: 401 });
     }
 
+    const { id } = await params;
     const body = await request.json();
     const { status } = body;
 
@@ -21,7 +19,7 @@ export async function PATCH(
     }
 
     const booking = await db.booking.update({
-      where: { id: params.id },
+      where: { id },
       data: {
         status,
         confirmedAt: status === "CONFIRMED" ? new Date() : null,
@@ -50,9 +48,6 @@ export async function PATCH(
     return NextResponse.json(booking);
   } catch (error) {
     console.error("Error updating booking:", error);
-    return NextResponse.json(
-      { error: "Erreur lors de la mise à jour" },
-      { status: 500 }
-    );
+    return NextResponse.json({ error: "Erreur lors de la mise à jour" }, { status: 500 });
   }
 }

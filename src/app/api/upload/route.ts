@@ -80,28 +80,19 @@ export async function POST(request: NextRequest) {
     // Validate folder name (security: only allow specific folders)
     const allowedFolders = ["products", "events", "blog"];
     if (!allowedFolders.includes(folder)) {
-      return NextResponse.json(
-        { error: "Dossier de destination non autorisé" },
-        { status: 400 }
-      );
+      return NextResponse.json({ error: "Dossier de destination non autorisé" }, { status: 400 });
     }
 
     // Validate file size FIRST (2MB max - optimized for web)
     const maxSize = 2 * 1024 * 1024; // 2MB
     if (file.size > maxSize) {
-      return NextResponse.json(
-        { error: "Fichier trop volumineux. Maximum 2MB" },
-        { status: 400 }
-      );
+      return NextResponse.json({ error: "Fichier trop volumineux. Maximum 2MB" }, { status: 400 });
     }
 
     // Validate minimum file size (avoid empty/corrupted files)
     const minSize = 100; // 100 bytes
     if (file.size < minSize) {
-      return NextResponse.json(
-        { error: "Fichier trop petit ou corrompu" },
-        { status: 400 }
-      );
+      return NextResponse.json({ error: "Fichier trop petit ou corrompu" }, { status: 400 });
     }
 
     // Validate file extension (security: double-check beyond MIME type)
@@ -129,10 +120,7 @@ export async function POST(request: NextRequest) {
 
     // Validate file signature (magic bytes) - most secure check
     if (!isValidImageFile(buffer)) {
-      return NextResponse.json(
-        { error: "Le fichier n'est pas une image valide" },
-        { status: 400 }
-      );
+      return NextResponse.json({ error: "Le fichier n'est pas une image valide" }, { status: 400 });
     }
 
     // Generate unique filename with sanitized name

@@ -11,6 +11,10 @@ import { resend } from "@/lib/resend";
 import { BookingConfirmationEmail } from "@/lib/emails/booking-confirmation";
 
 export async function POST(request: NextRequest) {
+  if (!stripe) {
+    return NextResponse.json({ error: "Stripe not configured" }, { status: 500 });
+  }
+
   const body = await request.text();
   const headersList = await headers();
   const signature = headersList.get("stripe-signature");
@@ -22,17 +26,10 @@ export async function POST(request: NextRequest) {
   let event;
 
   try {
-    event = stripe.webhooks.constructEvent(
-      body,
-      signature,
-      process.env.STRIPE_WEBHOOK_SECRET!
-    );
+    event = stripe.webhooks.constructEvent(body, signature, process.env.STRIPE_WEBHOOK_SECRET!);
   } catch (err) {
     console.error("Webhook signature verification failed:", err);
-    return NextResponse.json(
-      { error: "Webhook signature verification failed" },
-      { status: 400 }
-    );
+    return NextResponse.json({ error: "Webhook signature verification failed" }, { status: 400 });
   }
 
   // Handle the event
@@ -97,9 +94,7 @@ export async function POST(request: NextRequest) {
                 })
               : null;
 
-            const eventTime = eventEndTime
-              ? `${eventStartTime} - ${eventEndTime}`
-              : eventStartTime;
+            const eventTime = eventEndTime ? `${eventStartTime} - ${eventEndTime}` : eventStartTime;
 
             const emailHtml = BookingConfirmationEmail({
               firstName: booking.firstName,

@@ -116,7 +116,7 @@ function TastingCalendarContent() {
   if (isLoading) {
     return (
       <div className="flex min-h-[400px] items-center justify-center">
-        <Loader2 className="h-8 w-8 animate-spin text-bordeaux-primary" />
+        <Loader2 className="text-bordeaux-primary h-8 w-8 animate-spin" />
         <span className="ml-2 text-gray-600">Chargement des événements...</span>
       </div>
     );
@@ -159,7 +159,8 @@ function TastingCalendarContent() {
               seasonal: (date) => getEventType(date) === "SEASONAL",
             }}
             modifiersClassNames={{
-              tasting: "bg-bordeaux-primary/20 text-bordeaux-primary hover:bg-bordeaux-primary/30 font-bold",
+              tasting:
+                "bg-bordeaux-primary/20 text-bordeaux-primary hover:bg-bordeaux-primary/30 font-bold",
               masterclass: "bg-gold/20 text-gold-dark hover:bg-gold/30 font-bold",
               privateEvent: "bg-purple-100 text-purple-700 hover:bg-purple-200 font-bold",
               seasonal: "bg-green-100 text-green-700 hover:bg-green-200 font-bold",
@@ -216,8 +217,7 @@ function TastingCalendarContent() {
                     variant={selectedEvent.spotsLeft < 5 ? "destructive" : "secondary"}
                     className="text-sm"
                   >
-                    {selectedEvent.spotsLeft}{" "}
-                    {selectedEvent.spotsLeft === 1 ? "place" : "places"}
+                    {selectedEvent.spotsLeft} {selectedEvent.spotsLeft === 1 ? "place" : "places"}
                   </Badge>
                 )}
                 {selectedEvent.isFull && (
@@ -270,9 +270,7 @@ function TastingCalendarContent() {
                 <div className="flex items-center justify-between">
                   <span className="text-muted-foreground text-sm">Tarif</span>
                   <span className="text-gold text-xl font-bold">
-                    {selectedEvent.isFree
-                      ? "Gratuit"
-                      : `${selectedEvent.price?.toFixed(2)} €`}
+                    {selectedEvent.isFree ? "Gratuit" : `${selectedEvent.price?.toFixed(2)} €`}
                   </span>
                 </div>
               </div>
@@ -334,7 +332,7 @@ export function TastingCalendar() {
     <Suspense
       fallback={
         <div className="flex min-h-[400px] items-center justify-center">
-          <Loader2 className="h-8 w-8 animate-spin text-bordeaux-primary" />
+          <Loader2 className="text-bordeaux-primary h-8 w-8 animate-spin" />
           <span className="ml-2 text-gray-600">Chargement du calendrier...</span>
         </div>
       }

@@ -126,7 +126,9 @@ async function main() {
         data: eventData,
       });
 
-      console.log(`✅ Created event: ${event.title} (${event.startDate.toLocaleDateString("fr-FR")})`);
+      console.log(
+        `✅ Created event: ${event.title} (${event.startDate.toLocaleDateString("fr-FR")})`
+      );
     } catch (error) {
       console.error(`❌ Error creating event "${eventData.title}":`, error);
     }

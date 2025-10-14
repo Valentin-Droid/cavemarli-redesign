@@ -14,11 +14,11 @@ import Link from "next/link";
 
 // Mapping des slugs de catégories vers les catégories de la base de données
 const categoryMap: Record<string, { title: string; categories: ProductCategory[] }> = {
-  "whiskies": {
+  whiskies: {
     title: "Whiskies",
     categories: ["WHISKY"],
   },
-  "rhums": {
+  rhums: {
     title: "Rhums",
     categories: ["RUM"],
   },
@@ -30,7 +30,7 @@ const categoryMap: Record<string, { title: string; categories: ProductCategory[]
     title: "Gins & Vodkas",
     categories: ["GIN", "VODKA"],
   },
-  "autres": {
+  autres: {
     title: "Autres spiritueux",
     categories: ["SPIRIT", "OTHER"],
   },

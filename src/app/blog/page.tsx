@@ -77,7 +77,9 @@ export default async function BlogPage() {
                     <div className="relative h-48 overflow-hidden bg-neutral-200">
                       <div className="from-primary/20 to-primary/5 absolute inset-0 bg-gradient-to-br" />
                       <div className="absolute top-4 left-4">
-                        <span className={`rounded-full px-3 py-1 text-xs font-medium ${categoryColor}`}>
+                        <span
+                          className={`rounded-full px-3 py-1 text-xs font-medium ${categoryColor}`}
+                        >
                           {post.category}
                         </span>
                       </div>

@@ -76,9 +76,7 @@ export default async function NouveautesPage() {
             </div>
           ) : (
             <div className="rounded-xl bg-white p-12 text-center shadow-sm">
-              <p className="text-lg text-gray-600">
-                Aucune nouveauté disponible pour le moment.
-              </p>
+              <p className="text-lg text-gray-600">Aucune nouveauté disponible pour le moment.</p>
               <p className="mt-2 text-sm text-gray-500">
                 Revenez bientôt ou contactez-nous pour plus d&apos;informations.
               </p>

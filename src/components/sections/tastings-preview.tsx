@@ -58,8 +58,11 @@ export function TastingsPreview() {
 
         <div className="mx-auto grid max-w-6xl gap-6 md:grid-cols-3">
           {tastingFormulas.map((formula) => (
-            <Link key={formula.id} href={`/degustations?event=${encodeURIComponent(formula.searchTitle)}#dates`}>
-              <Card className="hover:border-bordeaux-primary group overflow-hidden border-2 transition-all hover:shadow-xl cursor-pointer">
+            <Link
+              key={formula.id}
+              href={`/degustations?event=${encodeURIComponent(formula.searchTitle)}#dates`}
+            >
+              <Card className="hover:border-bordeaux-primary group cursor-pointer overflow-hidden border-2 transition-all hover:shadow-xl">
                 <CardHeader className="text-center">
                   <div
                     className={`mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br ${formula.color}`}

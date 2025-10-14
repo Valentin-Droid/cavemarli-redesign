@@ -49,7 +49,7 @@ export function UpcomingEvents() {
     return (
       <section className="to-gold-light/20 bg-gradient-to-br from-gray-50 py-16 md:py-24">
         <div className="container flex justify-center">
-          <Loader2 className="h-8 w-8 animate-spin text-bordeaux-primary" />
+          <Loader2 className="text-bordeaux-primary h-8 w-8 animate-spin" />
         </div>
       </section>
     );
@@ -96,7 +96,8 @@ export function UpcomingEvents() {
                   <div className="mb-2 flex items-start justify-between">
                     {!event.isFull && event.spotsLeft !== null && (
                       <Badge variant={event.spotsLeft < 5 ? "destructive" : "secondary"}>
-                        {event.spotsLeft} {event.spotsLeft === 1 ? "place restante" : "places restantes"}
+                        {event.spotsLeft}{" "}
+                        {event.spotsLeft === 1 ? "place restante" : "places restantes"}
                       </Badge>
                     )}
                     {event.isFull && <Badge variant="destructive">Complet</Badge>}

@@ -17,18 +17,15 @@ export async function GET(request: NextRequest) {
     };
 
     // Filter by date range if provided
-    if (from) {
-      whereClause.startDate = {
-        ...whereClause.startDate,
-        gte: new Date(from),
-      };
-    }
-
-    if (to) {
-      whereClause.startDate = {
-        ...whereClause.startDate,
-        lte: new Date(to),
-      };
+    if (from || to) {
+      const dateFilter: Record<string, Date> = {};
+      if (from) {
+        dateFilter.gte = new Date(from);
+      }
+      if (to) {
+        dateFilter.lte = new Date(to);
+      }
+      whereClause.startDate = dateFilter;
     }
 
     const events = await db.event.findMany({
@@ -63,6 +60,9 @@ export async function GET(request: NextRequest) {
     return NextResponse.json(eventsWithSpots);
   } catch (error) {
     console.error("Error fetching events:", error);
-    return NextResponse.json({ error: "Erreur lors de la récupération des événements" }, { status: 500 });
+    return NextResponse.json(
+      { error: "Erreur lors de la récupération des événements" },
+      { status: 500 }
+    );
   }
 }

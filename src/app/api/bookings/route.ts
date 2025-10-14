@@ -12,10 +12,7 @@ export async function POST(request: NextRequest) {
 
     // Validation
     if (!body.eventId || !body.email) {
-      return NextResponse.json(
-        { error: "Event ID et email sont requis" },
-        { status: 400 }
-      );
+      return NextResponse.json({ error: "Event ID et email sont requis" }, { status: 400 });
     }
 
     // Check if event exists and is published
@@ -36,10 +33,7 @@ export async function POST(request: NextRequest) {
 
     // Check if event is full
     if (event.maxAttendees && event.currentAttendees >= event.maxAttendees) {
-      return NextResponse.json(
-        { error: "Cet événement est complet" },
-        { status: 400 }
-      );
+      return NextResponse.json({ error: "Cet événement est complet" }, { status: 400 });
     }
 
     // Check for duplicate booking (same email for same event)

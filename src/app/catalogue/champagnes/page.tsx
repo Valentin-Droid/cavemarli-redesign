@@ -74,9 +74,7 @@ export default async function ChampagnesPage() {
             </div>
           ) : (
             <div className="rounded-xl bg-white p-12 text-center shadow-sm">
-              <p className="text-lg text-gray-600">
-                Aucun champagne disponible pour le moment.
-              </p>
+              <p className="text-lg text-gray-600">Aucun champagne disponible pour le moment.</p>
               <p className="mt-2 text-sm text-gray-500">
                 Revenez bientôt ou contactez-nous pour plus d&apos;informations.
               </p>

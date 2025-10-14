@@ -76,7 +76,7 @@ export function ProductCard({ product }: ProductCardProps) {
         {/* Content */}
         <CardContent className="p-4">
           <div className="mb-2 flex items-start justify-between gap-2">
-            <h3 className="line-clamp-2 text-lg font-semibold leading-tight text-gray-900 group-hover:text-bordeaux-primary transition-colors">
+            <h3 className="group-hover:text-bordeaux-primary line-clamp-2 text-lg leading-tight font-semibold text-gray-900 transition-colors">
               {product.name}
             </h3>
           </div>
@@ -104,13 +104,13 @@ export function ProductCard({ product }: ProductCardProps) {
         <CardFooter className="border-t bg-gray-50 p-4">
           <div className="flex w-full items-center justify-between">
             {product.price ? (
-              <span className="text-xl font-bold text-bordeaux-primary">
+              <span className="text-bordeaux-primary text-xl font-bold">
                 {product.price.toFixed(2)} €
               </span>
             ) : (
               <span className="text-sm text-gray-500">Prix sur demande</span>
             )}
-            <span className="text-sm font-medium text-bordeaux-primary group-hover:underline">
+            <span className="text-bordeaux-primary text-sm font-medium group-hover:underline">
               Voir détails →
             </span>
           </div>

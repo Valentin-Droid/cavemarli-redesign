@@ -18,7 +18,9 @@ export default async function CataloguePage() {
     db.product.count({ where: { category: "CHAMPAGNE", inStock: true } }),
     db.product.count({
       where: {
-        category: { in: ["WHISKY", "RUM", "COGNAC", "ARMAGNAC", "GIN", "VODKA", "SPIRIT", "OTHER"] },
+        category: {
+          in: ["WHISKY", "RUM", "COGNAC", "ARMAGNAC", "GIN", "VODKA", "SPIRIT", "OTHER"],
+        },
         inStock: true,
       },
     }),
@@ -66,14 +68,12 @@ export default async function CataloguePage() {
       <section className="from-bordeaux-primary to-bordeaux-dark bg-gradient-to-br py-16 text-white md:py-24">
         <div className="container">
           <div className="mx-auto max-w-4xl text-center">
-            <Badge className="bg-gold text-charcoal mb-4">
-              Plus de 700 références disponibles
-            </Badge>
+            <Badge className="bg-gold text-charcoal mb-4">Plus de 700 références disponibles</Badge>
             <h1 className="mb-6 text-4xl font-bold md:text-5xl">Notre Catalogue</h1>
             <p className="mb-8 text-lg text-gray-200">
-              Explorez notre sélection de vins, champagnes et spiritueux soigneusement
-              sélectionnés par Fabrice RABOTEAU. Des références d&apos;exception pour tous les
-              goûts et toutes les occasions.
+              Explorez notre sélection de vins, champagnes et spiritueux soigneusement sélectionnés
+              par Fabrice RABOTEAU. Des références d&apos;exception pour tous les goûts et toutes
+              les occasions.
             </p>
           </div>
         </div>
@@ -107,13 +107,15 @@ export default async function CataloguePage() {
                           {category.count} {category.count > 1 ? "produits" : "produit"}
                         </Badge>
                       </div>
-                      <CardTitle className="text-2xl group-hover:text-bordeaux-primary transition-colors">
+                      <CardTitle className="group-hover:text-bordeaux-primary text-2xl transition-colors">
                         {category.title}
                       </CardTitle>
-                      <CardDescription className="text-base">{category.description}</CardDescription>
+                      <CardDescription className="text-base">
+                        {category.description}
+                      </CardDescription>
                     </CardHeader>
                     <CardContent>
-                      <div className="flex items-center justify-end text-sm font-medium text-bordeaux-primary group-hover:underline">
+                      <div className="text-bordeaux-primary flex items-center justify-end text-sm font-medium group-hover:underline">
                         Explorer la catégorie
                         <ArrowRight className="ml-2 h-4 w-4" />
                       </div>

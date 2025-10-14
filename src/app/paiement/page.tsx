@@ -66,10 +66,7 @@ export default function PaiementPage() {
 
           <div className="mx-auto max-w-2xl">
             {pricingInfo.map((item, index) => (
-              <Card
-                key={index}
-                className="border-bordeaux-primary/20 border-2 shadow-lg"
-              >
+              <Card key={index} className="border-bordeaux-primary/20 border-2 shadow-lg">
                 <CardHeader className="from-bordeaux-primary/5 to-gold/5 bg-gradient-to-br">
                   <div className="mb-4 flex items-center justify-between">
                     <div className="from-bordeaux-primary to-bordeaux-dark flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br">
@@ -107,14 +104,12 @@ export default function PaiementPage() {
       </section>
 
       {/* How it works */}
-      <section className="from-gray-50 to-gray-100 bg-gradient-to-br py-16 md:py-24">
+      <section className="bg-gradient-to-br from-gray-50 to-gray-100 py-16 md:py-24">
         <div className="container">
           <div className="mx-auto max-w-4xl">
             <div className="mb-12 text-center">
               <h2 className="text-charcoal mb-4 text-3xl font-bold">Comment ça marche ?</h2>
-              <p className="text-slate text-lg">
-                Réservez votre dégustation en quelques clics
-              </p>
+              <p className="text-slate text-lg">Réservez votre dégustation en quelques clics</p>
             </div>
 
             <div className="grid gap-6 md:grid-cols-3">

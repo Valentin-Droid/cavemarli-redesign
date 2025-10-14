@@ -40,10 +40,7 @@ export async function POST(request: NextRequest) {
     // Validation de l'email
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(email)) {
-      return NextResponse.json(
-        { error: "L'adresse email n'est pas valide" },
-        { status: 400 }
-      );
+      return NextResponse.json({ error: "L'adresse email n'est pas valide" }, { status: 400 });
     }
 
     // Validation du téléphone (optionnel, mais doit être valide si fourni)
@@ -233,7 +230,9 @@ export async function POST(request: NextRequest) {
             unit_amount: Math.round(unitPrice * 100), // Convert to cents
             product_data: {
               name: event.title,
-              description: `${requestedGuests} place${requestedGuests > 1 ? "s" : ""} - ${new Date(event.startDate).toLocaleDateString("fr-FR", {
+              description: `${requestedGuests} place${requestedGuests > 1 ? "s" : ""} - ${new Date(
+                event.startDate
+              ).toLocaleDateString("fr-FR", {
                 weekday: "long",
                 day: "numeric",
                 month: "long",

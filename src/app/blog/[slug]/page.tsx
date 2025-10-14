@@ -110,12 +110,12 @@ export default async function BlogPostPage({ params }: Props) {
       {/* Content Section */}
       <section className="py-16">
         <div className="container mx-auto max-w-3xl px-4">
-          <div className="prose prose-lg prose-neutral max-w-none prose-headings:text-neutral-900 prose-h1:text-3xl prose-h1:font-bold prose-h2:text-2xl prose-h2:font-bold prose-h2:mt-8 prose-h3:text-xl prose-h3:font-semibold prose-h3:mt-6 prose-p:text-neutral-700 prose-p:leading-relaxed prose-strong:text-neutral-900 prose-ul:my-6 prose-li:text-neutral-700">
+          <div className="prose prose-lg prose-neutral prose-headings:text-neutral-900 prose-h1:text-3xl prose-h1:font-bold prose-h2:text-2xl prose-h2:font-bold prose-h2:mt-8 prose-h3:text-xl prose-h3:font-semibold prose-h3:mt-6 prose-p:text-neutral-700 prose-p:leading-relaxed prose-strong:text-neutral-900 prose-ul:my-6 prose-li:text-neutral-700 max-w-none">
             <ReactMarkdown remarkPlugins={[remarkGfm]}>{post.content}</ReactMarkdown>
           </div>
 
           {/* CTA Section */}
-          <div className="mt-12 rounded-xl border-2 border-bordeaux-primary/20 bg-gradient-to-br from-bordeaux-primary/5 to-gold/5 p-8 text-center">
+          <div className="border-bordeaux-primary/20 from-bordeaux-primary/5 to-gold/5 mt-12 rounded-xl border-2 bg-gradient-to-br p-8 text-center">
             <h3 className="mb-4 text-2xl font-bold text-neutral-900">
               Besoin de conseils personnalisés ?
             </h3>

@@ -126,7 +126,9 @@ export function ImageUpload({ value, onChange, folder = "products", label }: Ima
                 ? "border-blue-500 bg-blue-50"
                 : "border-gray-300 hover:border-blue-500 hover:bg-gray-50"
             } ${isUploading ? "cursor-wait opacity-50" : "cursor-pointer"}`}
-            onClick={() => !isUploading && document.getElementById(`image-upload-${folder}`)?.click()}
+            onClick={() =>
+              !isUploading && document.getElementById(`image-upload-${folder}`)?.click()
+            }
           >
             {isUploading ? (
               <div className="flex flex-col items-center space-y-2">
@@ -134,7 +136,7 @@ export function ImageUpload({ value, onChange, folder = "products", label }: Ima
                 <p className="text-sm text-gray-600">Upload en cours...</p>
               </div>
             ) : (
-              <div className="flex flex-col items-center space-y-2 pointer-events-none">
+              <div className="pointer-events-none flex flex-col items-center space-y-2">
                 <Upload className="text-gray-400" size={32} />
                 <p className="text-sm text-gray-600">
                   {isDragging ? "Déposez l'image ici" : "Cliquez ou glissez une image"}
