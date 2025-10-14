@@ -13,11 +13,10 @@ export const metadata: Metadata = {
   description: "Votre réservation a été confirmée avec succès",
 };
 
-export default function ConfirmationPage({
-  searchParams: _searchParams,
-}: {
-  searchParams: Promise<{ session_id?: string; free?: string }>;
-}) {
+export default function ConfirmationPage(
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  { searchParams: _searchParams }: { searchParams: Promise<{ session_id?: string; free?: string }> }
+) {
   return (
     <div className="min-h-screen bg-gray-50 py-12">
       <div className="container mx-auto max-w-3xl px-4">

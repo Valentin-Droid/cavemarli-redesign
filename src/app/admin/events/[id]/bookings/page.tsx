@@ -10,13 +10,14 @@ import { notFound } from "next/navigation";
 import { BookingsClient } from "./bookings-client";
 
 interface PageProps {
-  params: {
+  params: Promise<{
     id: string;
-  };
+  }>;
 }
 
 export default async function EventBookingsPage({ params }: PageProps) {
-  const event = await getEventWithBookings(params.id);
+  const { id } = await params;
+  const event = await getEventWithBookings(id);
 
   if (!event) {
     notFound();
