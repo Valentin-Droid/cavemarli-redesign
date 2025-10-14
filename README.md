@@ -18,11 +18,15 @@ Ce projet est une refonte complète visant à :
 - **Framework** : [Next.js 15.5](https://nextjs.org/) (App Router)
 - **Langage** : [TypeScript 5](https://www.typescriptlang.org/) (strict mode)
 - **Styling** : [Tailwind CSS 4](https://tailwindcss.com/) + [shadcn/ui](https://ui.shadcn.com/)
-- **Base de données** : [PostgreSQL](https://www.postgresql.org/) via [Prisma ORM](https://www.prisma.io/)
+- **Base de données** : [PostgreSQL](https://www.postgresql.org/) via [Neon](https://neon.tech/) + [Prisma ORM](https://www.prisma.io/)
+- **Authentification** : [Clerk](https://clerk.com/) (admin dashboard)
+- **Paiements** : [Stripe](https://stripe.com/) (réservations payantes)
+- **Emails** : [Resend](https://resend.com/) (confirmations, notifications)
 - **Formulaires** : [React Hook Form](https://react-hook-form.com/) + [Zod](https://zod.dev/)
-- **Tests** : [Vitest](https://vitest.dev/) + [Playwright](https://playwright.dev/)
+- **Tests** : [Playwright](https://playwright.dev/)
 - **CI/CD** : [GitHub Actions](https://github.com/features/actions)
 - **Déploiement** : [Vercel](https://vercel.com/)
+- **Hosting** : Production live sur Vercel
 
 ## 📁 Structure du projet
 
@@ -72,14 +76,27 @@ cp .env.example .env.local
 
 ```env
 # Base de données (PostgreSQL)
-DATABASE_URL="postgresql://user:password@localhost:5432/cavemarli?schema=public"
+# Développement local : SQLite
+DATABASE_URL="file:./prisma/dev.db"
+# Production : Neon PostgreSQL
+# DATABASE_URL="postgresql://user:password@host.neon.tech/dbname?sslmode=require"
+
+# Clerk Authentication (admin dashboard)
+NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY="pk_test_..."
+CLERK_SECRET_KEY="sk_test_..."
+NEXT_PUBLIC_CLERK_SIGN_IN_URL="/admin/login"
+NEXT_PUBLIC_CLERK_SIGN_UP_URL="/admin/login"
+
+# Stripe (paiements en ligne)
+NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY="pk_test_..."
+STRIPE_SECRET_KEY="sk_test_..."
+STRIPE_WEBHOOK_SECRET="whsec_..." # Pour les webhooks en prod
+
+# Resend (envoi d'emails)
+RESEND_API_KEY="re_..."
 
 # App
 NEXT_PUBLIC_APP_URL="http://localhost:3000"
-
-# Email (Resend)
-RESEND_API_KEY="re_..."
-CONTACT_EMAIL="contact@cavemarli.eu"
 ```
 
 ### Configuration de la base de données
@@ -174,13 +191,32 @@ pnpm test:e2e:ui
 
 ## 🚢 Déploiement
 
-### Vercel (recommandé)
+Le site est actuellement **déployé sur Vercel** et accessible en production.
 
-1. Connecter le repo GitHub à Vercel
-2. Configurer les variables d'environnement dans Vercel Dashboard
-3. Déployer automatiquement sur chaque push
+### Vercel (production)
 
-### Autre plateforme
+**Déploiement automatique** :
+
+- ✅ CI/CD configuré sur GitHub Actions
+- ✅ Build et déploiement automatique sur chaque push vers `main`
+- ✅ Previews automatiques sur les pull requests
+
+**Variables d'environnement requises dans Vercel** :
+
+```env
+DATABASE_URL                         # Neon PostgreSQL (avec pooler)
+NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY    # Clerk (admin auth)
+CLERK_SECRET_KEY
+NEXT_PUBLIC_CLERK_SIGN_IN_URL
+NEXT_PUBLIC_CLERK_SIGN_UP_URL
+NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY   # Stripe (paiements)
+STRIPE_SECRET_KEY
+STRIPE_WEBHOOK_SECRET                 # Webhooks Stripe
+RESEND_API_KEY                        # Resend (emails)
+NEXT_PUBLIC_APP_URL                   # URL production
+```
+
+### Build local
 
 ```bash
 # Build production
@@ -190,11 +226,31 @@ pnpm build
 pnpm start
 ```
 
-Variables d'environnement requises :
+### Migrations de base de données
 
-- `DATABASE_URL` : URL PostgreSQL
-- `NEXT_PUBLIC_APP_URL` : URL publique du site
-- `RESEND_API_KEY` : Clé API Resend (envoi d'emails)
+Les migrations Prisma sont **déjà appliquées** en production sur Neon.
+
+Pour appliquer de nouvelles migrations :
+
+```bash
+# Créer une migration
+pnpm prisma migrate dev --name descriptive_name
+
+# Appliquer en production (manuellement)
+DATABASE_URL="postgresql://..." pnpm prisma migrate deploy
+```
+
+### Import de données locales vers production
+
+Un script d'import/export est disponible :
+
+```bash
+# 1. Exporter les données locales (SQLite)
+sqlite3 prisma/dev.db ".mode json" # puis exporter chaque table
+
+# 2. Importer vers production (PostgreSQL via Neon)
+DATABASE_URL="postgresql://..." pnpm exec tsx scripts/import-to-production.ts
+```
 
 ## 🔒 Sécurité
 
@@ -292,6 +348,48 @@ MIT © 2025 Cave Marli
 
 ---
 
+## ✨ Fonctionnalités implémentées
+
+### 🏠 Site public
+
+- ✅ Page d'accueil avec présentation de la cave
+- ✅ Catalogue de produits (vins, champagnes, spiritueux)
+- ✅ Filtrage par catégorie, région, type
+- ✅ Pages produit individuelles avec détails
+- ✅ Système de dégustations avec calendrier interactif
+- ✅ Réservation en ligne (événements gratuits et payants)
+- ✅ Blog avec articles et actualités
+- ✅ Formulaire de contact
+- ✅ Newsletter
+
+### 💳 Paiements et réservations
+
+- ✅ Intégration Stripe pour paiements sécurisés
+- ✅ Gestion des réservations gratuites et payantes
+- ✅ Emails de confirmation automatiques
+- ✅ Statuts de réservation (en attente, confirmé, annulé)
+
+### 👨‍💼 Dashboard admin
+
+- ✅ Authentification sécurisée via Clerk
+- ✅ Gestion des produits (CRUD)
+- ✅ Gestion des événements/dégustations (CRUD)
+- ✅ Suivi des réservations
+- ✅ Gestion du blog
+- ✅ Consultation des messages de contact
+- ✅ Gestion des abonnés newsletter
+
+### 🚀 Performance & SEO
+
+- ✅ Server-Side Rendering (SSR)
+- ✅ Images optimisées (Next.js Image)
+- ✅ Métadonnées dynamiques (OpenGraph, Twitter Cards)
+- ✅ Sitemap XML automatique
+- ✅ Core Web Vitals optimisés
+
+---
+
 **Projet** : Refonte site web Cave Marli
-**Statut** : 🚧 En développement (Sprint 1)
-**Dernière mise à jour** : 10 octobre 2025
+**Statut** : ✅ **Déployé en production**
+**URL Production** : https://cavemarli-redesign.vercel.app
+**Dernière mise à jour** : 14 octobre 2025
