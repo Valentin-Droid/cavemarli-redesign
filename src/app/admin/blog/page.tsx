@@ -7,6 +7,7 @@ import Link from "next/link";
 import { Plus, Search, FileText, Eye } from "lucide-react";
 import { db } from "@/lib/db";
 
+export const dynamic = "force-dynamic";
 export default async function BlogAdminPage() {
   const posts = await getPosts();
 

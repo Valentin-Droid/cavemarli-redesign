@@ -13,6 +13,8 @@ import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 
 // Mapping des slugs de catégories vers les catégories de la base de données
+
+export const dynamic = "force-dynamic";
 const categoryMap: Record<string, { title: string; categories: ProductCategory[] }> = {
   whiskies: {
     title: "Whiskies",

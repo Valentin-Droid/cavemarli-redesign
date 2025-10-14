@@ -6,6 +6,7 @@ import Link from "next/link";
 import { db } from "@/lib/db";
 import { ProductCard } from "@/components/products/product-card";
 
+export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Nouveautés | Cave Marli - Découvrez nos dernières sélections",
   description:

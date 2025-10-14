@@ -4,6 +4,7 @@ import { Card } from "@/components/ui/card";
 import { BookOpen, Calendar } from "lucide-react";
 import { db } from "@/lib/db";
 
+export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Blog & Actualités | Cave Marli",
   description:

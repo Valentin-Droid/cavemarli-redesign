@@ -8,6 +8,7 @@ import { db } from "@/lib/db";
 import { Calendar, MapPin, Users, Euro } from "lucide-react";
 import { BookingForm } from "./booking-form";
 
+export const dynamic = "force-dynamic";
 export default async function ReserverPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
 

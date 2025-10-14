@@ -7,6 +7,7 @@ import { Search, Mail } from "lucide-react";
 import { db } from "@/lib/db";
 import { MessagesClient } from "./messages-client";
 
+export const dynamic = "force-dynamic";
 export default async function MessagesAdminPage() {
   const messages = await getMessages();
   const unreadCount = messages.filter((msg) => !msg.isRead && !msg.isArchived).length;

@@ -13,6 +13,8 @@ import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 
 // Mapping des slugs de régions vers les régions de la base de données
+
+export const dynamic = "force-dynamic";
 const regionMap: Record<string, { title: string; regions: WineRegion[]; description: string }> = {
   bordeaux: {
     title: "Bordeaux",

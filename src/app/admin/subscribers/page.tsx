@@ -7,6 +7,7 @@ import { Search, Users, Download, UserCheck, UserX, TrendingUp } from "lucide-re
 import { db } from "@/lib/db";
 import { SubscribersClient } from "./subscribers-client";
 
+export const dynamic = "force-dynamic";
 export default async function SubscribersAdminPage() {
   const subscribers = await getSubscribers();
 

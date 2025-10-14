@@ -6,6 +6,7 @@ import { Wine, MapPin, Phone, ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { db } from "@/lib/db";
 
+export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Vins | Cave Marli",
   description:

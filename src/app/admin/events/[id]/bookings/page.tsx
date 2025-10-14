@@ -9,6 +9,7 @@ import { db } from "@/lib/db";
 import { notFound } from "next/navigation";
 import { BookingsClient } from "./bookings-client";
 
+export const dynamic = "force-dynamic";
 interface PageProps {
   params: Promise<{
     id: string;
