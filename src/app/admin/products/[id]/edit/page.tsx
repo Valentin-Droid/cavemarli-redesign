@@ -9,6 +9,7 @@ import { useRouter } from "next/navigation";
 import { ArrowLeft, Save, Trash2 } from "lucide-react";
 import Link from "next/link";
 import { use } from "react";
+import { ImageUpload } from "@/components/admin/image-upload";
 
 export default function EditProductPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
@@ -19,6 +20,7 @@ export default function EditProductPage({ params }: { params: Promise<{ id: stri
   const [formData, setFormData] = useState({
     name: "",
     description: "",
+    imageUrl: "",
     category: "WINE",
     wineType: "",
     region: "",
@@ -40,6 +42,7 @@ export default function EditProductPage({ params }: { params: Promise<{ id: stri
           setFormData({
             name: data.name || "",
             description: data.description || "",
+            imageUrl: data.imageUrl || "",
             category: data.category || "WINE",
             wineType: data.wineType || "",
             region: data.region || "",
@@ -171,6 +174,15 @@ export default function EditProductPage({ params }: { params: Promise<{ id: stri
                 onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                 className="w-full rounded-lg border border-gray-300 px-4 py-2 focus:border-blue-500 focus:ring-2 focus:ring-blue-500 focus:outline-none"
                 placeholder="Décrivez le produit..."
+              />
+            </div>
+
+            <div className="sm:col-span-2">
+              <ImageUpload
+                value={formData.imageUrl}
+                onChange={(url) => setFormData({ ...formData, imageUrl: url })}
+                folder="products"
+                label="Image du produit"
               />
             </div>
 

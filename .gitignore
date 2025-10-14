@@ -66,3 +66,6 @@ prisma/migrations/dev.db*
 # clerk configuration (can include secrets)
 /.clerk/
 test-api.sh
+# Uploaded images (local development)
+/public/uploads/**
+!/public/uploads/.gitkeep

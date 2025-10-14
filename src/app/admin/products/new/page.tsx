@@ -8,6 +8,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, Save } from "lucide-react";
 import Link from "next/link";
+import { ImageUpload } from "@/components/admin/image-upload";
 
 export default function NewProductPage() {
   const router = useRouter();
@@ -15,6 +16,7 @@ export default function NewProductPage() {
   const [formData, setFormData] = useState({
     name: "",
     description: "",
+    imageUrl: "",
     category: "WINE",
     wineType: "",
     region: "",
@@ -93,6 +95,15 @@ export default function NewProductPage() {
                 onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                 className="w-full rounded-lg border border-gray-300 px-4 py-2 focus:border-blue-500 focus:ring-2 focus:ring-blue-500 focus:outline-none"
                 placeholder="Décrivez le produit..."
+              />
+            </div>
+
+            <div className="sm:col-span-2">
+              <ImageUpload
+                value={formData.imageUrl}
+                onChange={(url) => setFormData({ ...formData, imageUrl: url })}
+                folder="products"
+                label="Image du produit"
               />
             </div>
 

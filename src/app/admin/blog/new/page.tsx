@@ -8,6 +8,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, Save, Eye } from "lucide-react";
 import Link from "next/link";
+import { ImageUpload } from "@/components/admin/image-upload";
 
 export default function NewPostPage() {
   const router = useRouter();
@@ -17,6 +18,7 @@ export default function NewPostPage() {
     slug: "",
     excerpt: "",
     content: "",
+    imageUrl: "",
     category: "",
     tags: "",
     status: "DRAFT",
@@ -123,6 +125,15 @@ export default function NewPostPage() {
                 onChange={(e) => setFormData({ ...formData, excerpt: e.target.value })}
                 className="w-full rounded-lg border border-gray-300 px-4 py-2 focus:border-blue-500 focus:ring-2 focus:ring-blue-500 focus:outline-none"
                 placeholder="Un court résumé de l'article (affiché dans les listes)"
+              />
+            </div>
+
+            <div>
+              <ImageUpload
+                value={formData.imageUrl}
+                onChange={(url) => setFormData({ ...formData, imageUrl: url })}
+                folder="blog"
+                label="Image de couverture"
               />
             </div>
 
