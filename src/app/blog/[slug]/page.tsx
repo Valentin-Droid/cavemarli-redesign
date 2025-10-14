@@ -7,6 +7,9 @@ import { db } from "@/lib/db";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 
+// Force dynamic rendering to avoid database access during build
+export const dynamic = "force-dynamic";
+
 // Helper function to get category color
 function getCategoryColor(category: string | null) {
   switch (category) {
@@ -136,15 +139,4 @@ export default async function BlogPostPage({ params }: Props) {
       </section>
     </div>
   );
-}
-
-export async function generateStaticParams() {
-  const posts = await db.post.findMany({
-    where: { status: "PUBLISHED" },
-    select: { slug: true },
-  });
-
-  return posts.map((post) => ({
-    slug: post.slug,
-  }));
 }
